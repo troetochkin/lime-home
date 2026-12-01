@@ -14,7 +14,7 @@ button, input { font: inherit; color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
-.site-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 32px; padding: 16px 34px; min-height: 72px; color: white; transition: background .25s, color .25s; }
+.site-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 32px; padding: 10px 32px; min-height: 57px; color: white; transition: background .25s, color .25s; }
 .site-header.solid, .site-header:focus-within:has(form:not([hidden])) { background: white; color: black; }
 .logo { display: block; width: 100px; flex: none; }
 .logo svg { display: block; width: 100%; }
@@ -22,14 +22,15 @@ a { color: inherit; text-decoration: none; }
 .search { margin-left: auto; width: min(420px, 42vw); border-bottom: 1px solid; display: flex; gap: 12px; }
 .search input { width: 100%; min-width: 0; padding: 8px 0; outline-offset: 3px; border: 0; background: transparent; }
 .hero { position: relative; height: 100svh; overflow: hidden; background: #202020; }
-.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .55s ease, visibility .55s; }
-.slide.current { opacity: 1; visibility: visible; }
+.slide { position: absolute; inset: 0; visibility: hidden; }
+.slide.current, .slide.outgoing { visibility: visible; }
+.slide.current { z-index: 1; }
 .tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 100%; }
 .tile { position: relative; display: block; min-width: 0; overflow: hidden; }
 .tile picture, .tile img { display: block; width: 100%; height: 100%; }
 .tile img { object-fit: cover; }
 .caption { color: white; position: absolute; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; font-size: 11px; text-shadow: 0 1px 5px #000; pointer-events: none; }
-.arrow { position: absolute; z-index: 1; top: 50%; width: 44px; height: 44px; transform: translateY(-50%); color: white; display: grid; place-items: center; }
+.arrow { position: absolute; z-index: 2; top: 50%; width: 44px; height: 44px; transform: translateY(-50%); color: white; display: grid; place-items: center; }
 .arrow::before { content: ''; width: 13px; height: 13px; border-block-start: 1px solid; border-inline-start: 1px solid; transform: rotate(-45deg); }
 .arrow.next::before { transform: rotate(135deg); }
 .prev { left: 28px; }.next { right: 28px; }
@@ -37,10 +38,15 @@ a { color: inherit; text-decoration: none; }
 .footer { padding: 56px 32px; text-transform: uppercase; }
 .footer .columns { display: flex; flex-wrap: wrap; gap: 32px 72px; margin: 42px 0; }
 .footer a { display: block; margin-top: 12px; text-transform: none; }
-.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100%; max-height: none; width: min(540px,100%); max-width: none; padding: 33px 32px; border: none; color: black; background: white; }
-.drawer[open] { display: flex; flex-direction: column; animation: enter .28s ease both; }
-.drawer::backdrop { background: #0008; }
-@keyframes enter { from { transform: translateX(100%); } }
+.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100%; max-height: none; width: min(540px,100%); max-width: none; padding: 33px 32px; border: none; color: black; background: white; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete; }
+.drawer:not([open]) { display: none; }
+.drawer[open] { transform: translateX(0); }
+.drawer::backdrop { background: transparent; transition: background .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete; }
+.drawer[open]::backdrop { background: #0008; }
+@starting-style {
+  .drawer[open] { transform: translateX(100%); }
+  .drawer[open]::backdrop { background: transparent; }
+}
 .drawer h1 { font-size: 16px; font-weight: 400; margin: 0 44px 36px 0; }
 .close { position: absolute; top: 25px; right: 27px; width: 34px; height: 34px; font-size: 26px; font-weight: 300; }
 .drawer nav { display: grid; gap: 16px; overflow: auto; text-align: left; }
@@ -49,9 +55,10 @@ a { color: inherit; text-decoration: none; }
 .drawer .outline { border: 1px solid; padding: 12px 26px; width: fit-content; }
 .drawer .sign-in { margin-top: auto; background: #000; color: #fff; min-height: 46px; display: grid; place-items: center; text-align: center; }
 body:has(dialog[open]) { overflow: hidden; }
-@media (width <= 760px) {
-  .site-header { padding: 12px 16px; gap: 16px; min-height: 58px; }
-  .logo { width: 72px; }
+@media (width <= 991px) {
+  .site-header { padding: 8px 16px; gap: 12px; min-height: 52px; }
+  .logo { width: 68px; }
+  .drawer { width: 100%; padding: 24px 20px; }
   .actions { gap: 12px; font-size: 10px; }
   .search { width: auto; flex: 1; }
   .site-header:has(form:not([hidden])) .actions { display: none; }
@@ -151,7 +158,7 @@ function makeTiles(items, eager) {
     link.href = searchUrl(label.toLowerCase());
     const picture = document.createElement('picture');
     const source = document.createElement('source');
-    source.media = '(max-width: 760px)';
+    source.media = '(max-width: 991px)';
     source.srcset = cdn + mobile + '?w=960&q=85';
     const image = document.createElement('img');
     image.src = cdn + desktop + '?w=1440&q=85';
@@ -179,12 +186,27 @@ const slides = campaign.slice(0, 3).map((items, index) => {
 });
 document.querySelector('.collections').append(...campaign.slice(3).map(items => makeTiles(items, false)));
 let current = 0;
+let motions = [];
 function showSlide(index) {
-  current = (index + slides.length) % slides.length;
+  const next = (index + slides.length) % slides.length;
+  const previous = slides[current];
+  const direction = index > current ? 1 : -1;
+  for (const motion of motions) motion.cancel();
+  motions = [];
   slides.forEach((slide, position) => {
-    slide.classList.toggle('current', position === current);
-    slide.inert = position !== current;
+    slide.classList.remove('outgoing');
+    slide.classList.toggle('current', position === next);
+    slide.inert = position !== next;
   });
+  if (next !== current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    previous.classList.add('outgoing');
+    const options = { duration: 360, easing: 'ease-out' };
+    const outgoing = previous.animate({ transform: ['translateX(0)', `translateX(${-100 * direction}%)`] }, options);
+    const incoming = slides[next].animate({ transform: [`translateX(${100 * direction}%)`, 'translateX(0)'] }, options);
+    outgoing.onfinish = () => previous.classList.remove('outgoing');
+    motions = [outgoing, incoming];
+  }
+  current = next;
 }
 showSlide(0);
 hero.querySelector('.prev').onclick = () => showSlide(current - 1);
