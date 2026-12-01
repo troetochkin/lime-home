@@ -56,13 +56,15 @@ a { color: inherit; text-decoration: none; }
 .drawer .spacer { margin-top: 32px; }
 .drawer .outline { border: 1px solid; padding: 12px 26px; width: fit-content; }
 .account { inset: 0; width: 100%; padding: 0; }
-.account-top { position: sticky; top: 0; z-index: 3; flex: none; background: #fff; }
-.account-site-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 57px; padding: 10px 32px; border-bottom: 1px solid #eee; }
-.account-site-nav .actions { margin: 0; }
-.account-head { min-height: 57px; display: flex; align-items: center; padding: 0 32px; border-bottom: 1px solid #eee; position: relative; }
-.account-head h1 { margin: 0; font-size: 15px; }
-.account-head .close { top: 50%; transform: translateY(-50%); }
-.account-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 40px clamp(32px, 6.67vw, 96px); gap: 48px; }
+.account { overflow: hidden; }
+.account-top { display: contents; }
+.account-site-nav { order: 0; flex: none; display: flex; align-items: center; gap: 24px; min-height: 57px; padding: 10px 32px; background: #fff; color: #000; }
+.account-site-nav .actions { margin-left: auto; }
+.account-site-nav .account-exit { font-size: 20px; width: 24px; height: 28px; }
+.account-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.account-head h1 { margin: 0; font-size: 12px; }
+.account-head .close { display: none; }
+.account-layout { order: 2; flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 40px clamp(32px, 6.67vw, 96px); gap: 48px; }
 .account-list { max-width: 436px; }
 .account .account-nav { gap: 0; }
 .account-nav button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 60px; padding: 0 16px; border: 1px solid #ddd; border-bottom: 0; text-align: left; transition: background .1s ease-in-out; }
@@ -103,13 +105,14 @@ a { color: inherit; text-decoration: none; }
 .account-content > section { animation: account-detail .25s ease-out both; }
 @media (max-width: 991px) {
   .drawer.account { padding: 0; }
-  .account-site-nav { min-height: 52px; padding: 8px 16px; }
-  .account-head { padding: 0 16px; min-height: 44px; }
-  .account-head .close { right: 12px; }
-  .account-layout { grid-template-columns: 1fr; padding: 20px 16px 40px; }
+  .account-site-nav { order: 3; min-height: 52px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); gap: 12px; background: #000; color: #fff; }
+  .account-site-nav .account-exit { display: none; }
+  .account-head { order: 1; flex: none; position: relative; width: auto; height: 56px; overflow: visible; clip-path: none; display: grid; place-items: center; background: #fff; }
+  .account-head .close { display: block; top: 50%; right: 12px; transform: translateY(-50%); }
+  .account-layout { grid-template-columns: 1fr; padding: 8px 16px 40px; }
   .account:not([data-view="home"]) .account-list,
   .account[data-view="home"] .account-content { display: none; }
-  .account-back:not([hidden]) { display: block; margin-right: 14px; padding: 10px 0; }
+  .account-back:not([hidden]) { display: block; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 28px; height: 32px; font-size: 24px; }
 }
 body:has(dialog[open]) { overflow: hidden; }
 @media (width <= 991px) {
@@ -184,6 +187,7 @@ body:has(dialog[open]) { overflow: hidden; }
         <button type="button" id="account-home">ПРОФИЛЬ</button>
         <button type="button" data-open="resume">РЕЗЮМЕ</button>
       </nav>
+      <button type="button" class="account-exit" aria-label="Закрыть профиль">×</button>
     </div>
     <header class="account-head">
       <button class="account-back" type="button" aria-label="Назад к профилю" hidden>‹</button>
@@ -405,6 +409,7 @@ editAccount.onclick = () => setAccountEditing(true);
 
 function showAccountView(view) {
   account.dataset.view = view;
+  account.querySelector('.account-layout').scrollTop = 0;
   const panel = account.querySelector(`[data-account-panel="${view}"]`);
   account.querySelector('#profile-title').textContent = panel?.querySelector('h2').textContent.toUpperCase() || 'ПРОФИЛЬ';
   account.querySelector('.account-back').hidden = view === 'home';
@@ -448,13 +453,14 @@ account.querySelector('.account-back').onclick = () => {
 };
 account.addEventListener('close', () => showAccountView('home'));
 account.querySelector('.account-site-nav').prepend(header.querySelector('.logo').cloneNode(true));
+account.querySelector('.account-exit').onclick = () => account.close();
 account.querySelector('#account-search').onclick = () => {
   account.close();
   setSearch(true);
 };
 account.querySelector('#account-home').onclick = () => {
   showAccountView('home');
-  account.scrollTop = 0;
+  account.querySelector('.account-layout').scrollTop = 0;
   account.querySelector('[data-account-view]').focus();
 };
 account.querySelector('#account-catalog').onclick = () => account.close();
