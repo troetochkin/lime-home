@@ -56,6 +56,9 @@ a { color: inherit; text-decoration: none; }
 .drawer .spacer { margin-top: 32px; }
 .drawer .outline { border: 1px solid; padding: 12px 26px; width: fit-content; }
 .account { inset: 0; width: 100%; padding: 0; }
+.account-top { position: sticky; top: 0; z-index: 3; flex: none; background: #fff; }
+.account-site-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 57px; padding: 10px 32px; border-bottom: 1px solid #eee; }
+.account-site-nav .actions { margin: 0; }
 .account-head { min-height: 57px; display: flex; align-items: center; padding: 0 32px; border-bottom: 1px solid #eee; position: relative; }
 .account-head h1 { margin: 0; font-size: 15px; }
 .account-head .close { top: 50%; transform: translateY(-50%); }
@@ -100,6 +103,7 @@ a { color: inherit; text-decoration: none; }
 .account-content > section { animation: account-detail .25s ease-out both; }
 @media (max-width: 991px) {
   .drawer.account { padding: 0; }
+  .account-site-nav { min-height: 52px; padding: 8px 16px; }
   .account-head { padding: 0 16px; min-height: 44px; }
   .account-head .close { right: 12px; }
   .account-layout { grid-template-columns: 1fr; padding: 20px 16px 40px; }
@@ -173,11 +177,20 @@ body:has(dialog[open]) { overflow: hidden; }
   РЕГИОН <a href="https://limestore.com/ru_ru">RU | RUB</a>
 </footer>
 <dialog id="profile" class="drawer account" aria-labelledby="profile-title" data-view="home">
-  <header class="account-head">
-    <button class="account-back" type="button" aria-label="Назад к профилю" hidden>‹</button>
-    <h1 id="profile-title">ПРОФИЛЬ</h1>
-    <button class="close" type="button" aria-label="Закрыть">×</button>
-  </header>
+  <div class="account-top">
+    <div class="account-site-nav">
+      <nav class="actions" aria-label="Верхнее меню">
+        <button type="button" id="account-search">ПОИСК</button>
+        <button type="button" id="account-home">ПРОФИЛЬ</button>
+        <button type="button" data-open="resume">РЕЗЮМЕ</button>
+      </nav>
+    </div>
+    <header class="account-head">
+      <button class="account-back" type="button" aria-label="Назад к профилю" hidden>‹</button>
+      <h1 id="profile-title">ПРОФИЛЬ</h1>
+      <button class="close" type="button" aria-label="Закрыть">×</button>
+    </header>
+  </div>
   <div class="account-layout">
     <div class="account-list">
       <nav class="account-nav" aria-label="Личный кабинет">
@@ -434,6 +447,16 @@ account.querySelector('.account-back').onclick = () => {
   account.querySelector(`[data-account-view="${previous}"]`).focus();
 };
 account.addEventListener('close', () => showAccountView('home'));
+account.querySelector('.account-site-nav').prepend(header.querySelector('.logo').cloneNode(true));
+account.querySelector('#account-search').onclick = () => {
+  account.close();
+  setSearch(true);
+};
+account.querySelector('#account-home').onclick = () => {
+  showAccountView('home');
+  account.scrollTop = 0;
+  account.querySelector('[data-account-view]').focus();
+};
 account.querySelector('#account-catalog').onclick = () => account.close();
 account.querySelector('#account-purchase').onclick = () => showAccountView('orders');
 const addressKey = 'lime-home.addresses';
