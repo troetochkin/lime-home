@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIMÉ</title>
+<style>
+@import url("https://a.cdn.lime-shine.com/front/b21b8a7c4b277aaea15db68c042585b60c463b5b/_nuxt/entry.DBV28vqx.css");
+:root { font: 13px Pragmatica, Arial, sans-serif; color: #080808; background: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+.site-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 32px; padding: 16px 34px; min-height: 72px; color: white; transition: background .25s, color .25s; }
+.site-header.solid, .site-header:focus-within:has(form:not([hidden])) { background: white; color: black; }
+.logo { display: block; width: 100px; flex: none; }
+.logo svg { display: block; width: 100%; }
+.menu-trigger { width: 18px; height: 16px; border-block: 1px solid; position: relative; flex: none; }
+.menu-trigger::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px solid; }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 25px; font-size: 11px; }
+.search { margin-left: auto; width: min(420px, 42vw); border-bottom: 1px solid; display: flex; gap: 12px; }
+.search input { width: 100%; min-width: 0; padding: 8px 0; outline-offset: 3px; border: 0; background: transparent; }
+.hero { position: relative; height: 100svh; overflow: hidden; background: #202020; }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .55s ease, visibility .55s; }
+.slide.current { opacity: 1; visibility: visible; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 100%; }
+.tile { position: relative; display: block; min-width: 0; overflow: hidden; }
+.tile picture, .tile img { display: block; width: 100%; height: 100%; }
+.tile img { object-fit: cover; }
+.caption { color: white; position: absolute; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; font-size: 11px; text-shadow: 0 1px 5px #000; pointer-events: none; }
+.arrow { position: absolute; z-index: 1; top: 50%; width: 44px; height: 44px; transform: translateY(-50%); color: white; display: grid; place-items: center; }
+.arrow::before { content: ''; width: 13px; height: 13px; border-block-start: 1px solid; border-inline-start: 1px solid; transform: rotate(-45deg); }
+.arrow.next::before { transform: rotate(135deg); }
+.prev { left: 28px; }.next { right: 28px; }
+.collections .tiles { height: min(100svh, 72vw); }
+.footer { padding: 56px 32px; text-transform: uppercase; }
+.footer .columns { display: flex; flex-wrap: wrap; gap: 32px 72px; margin: 42px 0; }
+.footer a { display: block; margin-top: 12px; text-transform: none; }
+.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100%; max-height: none; width: min(540px,100%); max-width: none; padding: 33px 32px; border: none; color: black; background: white; }
+.drawer[open] { display: flex; flex-direction: column; animation: enter .28s ease both; }
+.drawer::backdrop { background: #0008; }
+.drawer.left { inset: 0 auto 0 0; --from: -100%; width: min(450px,100%); }
+@keyframes enter { from { transform: translateX(var(--from, 100%)); } }
+.drawer h1 { font-size: 16px; font-weight: 400; margin: 0 44px 36px 0; }
+.close { position: absolute; top: 25px; right: 27px; width: 34px; height: 34px; font-size: 26px; font-weight: 300; }
+.drawer nav { display: grid; gap: 16px; overflow: auto; text-align: left; }
+.drawer nav button { text-align: left; }
+.drawer .spacer { margin-top: 32px; }
+.drawer .outline { border: 1px solid; padding: 12px 26px; width: fit-content; }
+.drawer .sign-in { margin-top: auto; background: #000; color: #fff; min-height: 46px; display: grid; place-items: center; text-align: center; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (width <= 760px) {
+  .site-header { padding: 12px 16px; gap: 16px; min-height: 58px; }
+  .logo { width: 72px; }
+  .actions { gap: 12px; font-size: 10px; }
+  .optional { display: none; }
+  .search { width: auto; flex: 1; }
+  .site-header:has(form:not([hidden])) .actions { display: none; }
+  .prev { left: 4px; }.next { right: 4px; }
+  .hero .tiles:has(.tile:nth-child(2)) .tile:nth-child(2) { display:none; }
+  .collections .tiles { height: 118vw; }
+  .collections .tiles:has(.tile:nth-child(2)) { height: 70vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <button class="menu-trigger" type="button" aria-label="Меню" data-open="menu"></button>
+  <a class="logo" href="./index.html" aria-label="LIMÉ">
+    <svg viewBox="0 0 512.3 184.31" aria-hidden="true"><path fill="currentColor" d="M330.27,77.28h.32c-.8,12-.8,16.7-.8,23.6l.16,83.81h29.54l-.64-148.83H320.16L275.52,149.21,230.89,35.86H190.76l-.65,148.83h27.78l.16-84.61a194.33,194.33,0,0,0-1-22.8h.32a106.31,106.31,0,0,0,6.42,20.55l34.52,86.37h31l34.36-84.92A131.23,131.23,0,0,0,330.27,77.28Zm52.18-66v6.26l130-10.92.16-6.26Zm-.32,173.39h130V158.52H411.35V122.88h98.09V96.39H411.35V62H512.17V35.86h-130Zm-246.44,0h29.22V35.86H135.69ZM30.37,35.86H.35V184.69H120V157.87H30.37Z" transform="translate(-.35 -.38)"/></svg>
+  </a>
+  <form class="search" role="search" hidden>
+    <input type="search" aria-label="Поиск" placeholder="Поиск" required autocomplete="off">
+    <button type="button" class="dismiss-search" aria-label="Закрыть поиск">✕</button>
+  </form>
+  <nav class="actions" aria-label="Быстрый доступ">
+    <button type="button" data-search>ПОИСК</button>
+    <button type="button" data-open="profile">ПРОФИЛЬ</button>
+    <a class="optional" href="https://limestore.com/ru_ru/favorites">ИЗБРАННОЕ</a>
+    <a class="optional" href="https://limestore.com/ru_ru/cart">КОРЗИНА</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-label="Карусель коллекций" aria-roledescription="карусель">
+    <button class="arrow prev" type="button" aria-label="Предыдущий баннер"></button>
+    <button class="arrow next" type="button" aria-label="Следующий баннер"></button>
+  </section>
+  <section class="collections" aria-label="Коллекции"></section>
+</main>
+<footer class="footer">
+  ПОДПИСКА НА НОВОСТНУЮ РАССЫЛКУ
+  <a href="https://limestore.com/ru_ru#subscribe">Подписаться</a>
+  <div class="columns">
+    <section>ПОМОЩЬ
+      <a href="https://limestore.com/ru_ru/help?menu=406">Сделать покупку в LIMÉ</a>
+      <a href="https://limestore.com/ru_ru/help?menu=407">Оплата</a>
+      <a href="https://limestore.com/ru_ru/help?menu=408">Доставка</a>
+      <a href="https://limestore.com/ru_ru/help?menu=409">Обмен и возврат</a>
+      <a href="https://limestore.com/ru_ru/gift_card">Подарочная карта</a>
+    </section>
+    <section>КОНТАКТЫ
+      <a href="https://limestore.com/ru_ru?menu=484#subscribe">Рассылка</a>
+      <a href="https://limestore.com/ru_ru/contacts?menu=9915">Обратная связь</a>
+      <a href="https://t.me/limestorecom">Telegram</a>
+      <a href="https://vk.ru/limestorecom">VK</a>
+    </section>
+    <section>КОМПАНИЯ
+      <a href="https://limestore.com/ru_ru/about?menu=415">О компании</a>
+      <a href="https://limestore.com/ru_ru/shops?menu=416">Магазины</a>
+      <a href="https://limestore.com/m?utm_source=site">Скачать приложение</a>
+    </section>
+  </div>
+  РЕГИОН <a href="https://limestore.com/ru_ru">RU | RUB</a>
+</footer>
+<dialog id="menu" class="drawer left" aria-labelledby="menu-title">
+  <h1 id="menu-title">МЕНЮ</h1>
+  <button class="close" type="button" aria-label="Закрыть">×</button>
+  <nav aria-label="Разделы">
+    <button type="button" data-search>ПОИСК</button>
+    <button type="button" data-open="profile">ПРОФИЛЬ</button>
+    <button type="button" data-open="resume">РЕЗЮМЕ</button>
+    <a class="spacer" href="https://limestore.com/ru_ru">ЖЕНЩИНЫ</a>
+    <a href="https://limestore.com/ru_ru/search/мужчины">МУЖЧИНЫ</a>
+    <a href="https://limestore.com/ru_ru/search/дети">ДЕТИ</a>
+    <a href="https://limestore.com/ru_ru/search/парфюмерия">ПАРФЮМЕРИЯ</a>
+  </nav>
+</dialog>
+<dialog id="profile" class="drawer" aria-labelledby="profile-title">
+  <h1 id="profile-title">ПРОФИЛЬ</h1>
+  <button class="close" type="button" aria-label="Закрыть">×</button>
+  <nav aria-label="Профиль">
+    <a href="https://limestore.com/ru_ru/help?menu=406">РУКОВОДСТВО ПО ПОКУПКЕ</a>
+    <a class="spacer" href="https://limestore.com/ru_ru/contacts?menu=9915">ОБРАТНАЯ СВЯЗЬ</a>
+    <a href="https://limestore.com/ru_ru/about?menu=415">КОМПАНИЯ</a>
+    <a href="https://limestore.com/ru_ru/shops?menu=416">МАГАЗИНЫ</a>
+    <a class="spacer" href="https://limestore.com/ru_ru#lk">РОССИЯ ▸</a>
+    <a class="outline" href="https://limestore.com/ru_ru/contacts?menu=9915">ЧАТ</a>
+  </nav>
+  <a class="sign-in" href="https://limestore.com/ru_ru#lk">ВОЙТИ ИЛИ ЗАРЕГИСТРИРОВАТЬСЯ</a>
+</dialog>
+<dialog id="resume" class="drawer" aria-labelledby="resume-title">
+  <h1 id="resume-title">РЕЗЮМЕ</h1>
+  <button class="close" type="button" aria-label="Закрыть">×</button>
+</dialog>
+<script>
+const official = 'https://limestore.com/ru_ru';
+const cdn = 'https://a.cdn.lime-shine.com/2026/11/';
+const campaign = [
+  [['НОВИНКИ','25/cfe185032a73722d5ecb4f2db8622102ed98539d.jpg','25/8d85237638cd61494e25868ec5067ca596dce166.jpg']],
+  [['ТОПЫ','25/78dba760befddce77dbbc955192ab326037df624.jpg','25/75e78932585147f6d3ecad1f996960ac563ebd3e.jpg'],['ОБУВЬ','26/6399b23b8994d0205e43606b055ab2e934425cf9.jpg','25/9da8e59d8caf64f2d21314952b62a7ec15a194ca.jpg']],
+  [['HOME','18/ca594e66dc7335ac4a9629c72f4c1d459193af12.JPG','18/4e2434137bfcbe1aa0b1e4a436d0cfd70f74e949.jpg']],
+  [['НОВИНКИ','25/3f131ba178bf9ab08a45b90066bbfde29de2dcc3.jpg','25/fa14d53d15740357cce8d7eb86ea1b93567787c7.jpg']],
+  [['АКСЕССУАРЫ','26/e34eaee442833d6c452c8f7da35ac32a268f910a.jpg','26/4e607926600070af4c15ad56f02ff6a4dc87ac58.jpg'],['ОБУВЬ','26/a8a9231ec0512aca1e84484ca99cabfb26ade246.jpg','26/1394b36708cb30336327ecbb2549376b33b602d6.jpg']],
+  [['HOME','18/e41b8f645dafa53815c84345fa385738797f36ac.JPG','18/69df72b22fc2934d5531636b54235a66de3e.jpg']],
+  [['ДЕТИ 7–14 ЛЕТ','25/3a945f5aef62cad1f20cc378da7900a9ba1e8c39.JPG','25/cb8967076b61ac4a754bf21f7f7f06d52eaca93d.JPG'],['ДЕТИ 7–14 ЛЕТ','25/904d3a252c99d63587da25ec7438f5a020915280.JPG','25/b516f2008aed8da3a5c02a3f858ff06e5c5ce6ec.JPG']],
+  [['ДЕТИ 3–6 ЛЕТ','25/a9c70b34317884a1017f7c274169b6dd4773b929.JPG','25/ab84cf14f853210827adc5826925c4c472826180.JPG'],['ДЕТИ 3–6 ЛЕТ','25/ced931bb3197687232bc4cd466f02f0c69786ce5.JPG','25/f9bb70682a27d690c9222119fc2e5c602f2d5a14.JPG']],
+  [['EDITORIAL','18/f26ab946514870ca3e0ef75225dadecfa0bb893f.JPG','18/b568eadb7dc04b8f3a61808674b8c844ba5249f4.jpg']],
+  [['ДИФФУЗОРЫ','18/b98437c6c33cf016e2eb025c4b7143e92f2b5303.JPG','18/d660ad82615a29510da33fb7288dee1e3b8cd62c.jpg']],
+  [['СПРЕИ','18/ddd7f39d334c6101675162cdfeeab96c28e58c2c.jpg','18/3adde7853ab5a81e3adb19732e3e78f1317f00be.jpg'],['СПРЕИ','18/03001d10f87497325949ebed91c45acbd02125b7.jpg','18/09b40c99236ee901860aa6edccf952f260b4b743.jpg']],
+];
+function searchUrl(query) { return official + '/search/' + encodeURIComponent(query.trim()); }
+function makeTiles(items, eager) {
+  const tiles = document.createElement('div');
+  tiles.className = 'tiles';
+  for (const [label, desktop, mobile] of items) {
+    const link = document.createElement('a');
+    link.className = 'tile';
+    link.href = searchUrl(label.toLowerCase());
+    const picture = document.createElement('picture');
+    const source = document.createElement('source');
+    source.media = '(max-width: 760px)';
+    source.srcset = cdn + mobile + '?w=960&q=85';
+    const image = document.createElement('img');
+    image.src = cdn + desktop + '?w=1440&q=85';
+    image.srcset = [1024,1440,1920,2560].map(width => cdn + desktop + '?w=' + width + '&q=85 ' + width + 'w').join(', ');
+    image.sizes = items.length > 1 ? '50vw' : '100vw';
+    image.alt = '';
+    image.loading = eager ? 'eager' : 'lazy';
+    image.decoding = 'async';
+    const caption = document.createElement('span');
+    caption.className = 'caption';
+    caption.textContent = label;
+    picture.append(source, image);
+    link.append(picture, caption);
+    tiles.append(link);
+  }
+  return tiles;
+}
+const hero = document.querySelector('.hero');
+const slides = campaign.slice(0, 3).map((items, index) => {
+  const slide = document.createElement('div');
+  slide.className = 'slide';
+  slide.append(makeTiles(items, index === 0));
+  hero.prepend(slide);
+  return slide;
+});
+document.querySelector('.collections').append(...campaign.slice(3).map(items => makeTiles(items, false)));
+let current = 0;
+function showSlide(index) {
+  current = (index + slides.length) % slides.length;
+  slides.forEach((slide, position) => {
+    slide.classList.toggle('current', position === current);
+    slide.inert = position !== current;
+  });
+}
+showSlide(0);
+hero.querySelector('.prev').onclick = () => showSlide(current - 1);
+hero.querySelector('.next').onclick = () => showSlide(current + 1);
+hero.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showSlide(current - 1);
+  if (event.key === 'ArrowRight') showSlide(current + 1);
+});
+let touchOrigin;
+hero.addEventListener('touchstart', event => { touchOrigin = event.changedTouches[0].clientX; }, { passive: true });
+hero.addEventListener('touchend', event => {
+  const distance = event.changedTouches[0].clientX - touchOrigin;
+  if (Math.abs(distance) > 60) showSlide(current - Math.sign(distance));
+}, { passive: true });
+const header = document.querySelector('.site-header');
+const search = document.querySelector('.search');
+const field = search.querySelector('input');
+const searchButtons = document.querySelectorAll('[data-search]');
+function updateHeader() { header.classList.toggle('solid', scrollY > hero.offsetHeight - header.offsetHeight || !search.hidden); }
+window.addEventListener('scroll', updateHeader, { passive: true });
+function setSearch(visible) {
+  search.hidden = !visible;
+  header.querySelector('[data-search]').hidden = visible;
+  updateHeader();
+  if (visible) field.focus();
+  else header.querySelector('[data-search]').focus();
+}
+function closeDrawer() { document.querySelector('dialog[open]')?.close(); }
+searchButtons.forEach(button => button.onclick = () => { closeDrawer(); setSearch(true); });
+search.querySelector('.dismiss-search').onclick = () => setSearch(false);
+search.addEventListener('submit', event => {
+  event.preventDefault();
+  if (field.value.trim()) location.assign(searchUrl(field.value));
+});
+search.addEventListener('keydown', event => {
+  if (event.key === 'Escape') setSearch(false);
+});
+document.querySelectorAll('[data-open]').forEach(button => {
+  button.onclick = () => {
+    closeDrawer();
+    document.getElementById(button.dataset.open).showModal();
+  };
+});
+document.querySelectorAll('dialog').forEach(drawer => {
+  drawer.querySelector('.close').onclick = () => drawer.close();
+  drawer.addEventListener('click', event => {
+    const bounds = drawer.getBoundingClientRect();
+    if (event.target === drawer && (event.clientX < bounds.left || event.clientX > bounds.right)) drawer.close();
+  });
+});
+updateHeader();
+</script>
+</body>
+</html>
