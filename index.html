@@ -23,23 +23,18 @@ a { color: inherit; text-decoration: none; }
 .search input { display: block; width: 100%; height: 24px; padding: 0 0 4px; outline: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; font-size: 13px; animation: show-search .2s ease both; }
 .search input::placeholder { color: #888; opacity: 1; }
 @keyframes show-search { from { opacity: 0; } }
-.hero { position: relative; height: 100svh; overflow: hidden; background: #202020; }
-.slide { position: absolute; inset: 0; visibility: hidden; }
-.slide.current, .slide.outgoing { visibility: visible; }
-.slide.current { z-index: 1; }
-.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 100%; }
-.tile { position: relative; display: block; min-width: 0; overflow: hidden; }
-.tile picture, .tile img { display: block; width: 100%; height: 100%; }
-.tile img { object-fit: cover; }
-.caption { color: white; position: absolute; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; font-size: 11px; text-shadow: 0 1px 5px #000; pointer-events: none; }
-.arrow { position: absolute; z-index: 2; top: 50%; width: 44px; height: 44px; transform: translateY(-50%); color: white; display: grid; place-items: center; }
-.arrow::before { content: ''; width: 13px; height: 13px; border-block-start: 1px solid; border-inline-start: 1px solid; transform: rotate(-45deg); }
-.arrow.next::before { transform: rotate(135deg); }
-.prev { left: 28px; }.next { right: 28px; }
-.collections .tiles { height: min(100svh, 72vw); }
-.footer { padding: 56px 32px; text-transform: uppercase; }
-.footer .columns { display: flex; flex-wrap: wrap; gap: 32px 72px; margin: 42px 0; }
-.footer a { display: block; margin-top: 12px; text-transform: none; }
+.portfolio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #d7d7d7; color: #fff; }
+.project-tile { position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; min-height: 100svh; padding: 18px; text-align: center; font-size: 11px; line-height: 1.3; background: #050505; }
+.project-tile.wide { grid-column: 1 / -1; }
+.project-tile img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .48; transition: transform .45s ease-out, opacity .35s ease; }
+.project-tile span { max-width: 260px; }
+a.project-tile:hover img, a.project-tile:focus-visible img { transform: scale(1.035); opacity: .7; }
+a.project-tile:focus-visible { outline: 1px solid #fff; outline-offset: -5px; }
+@media (max-width: 600px) {
+  .portfolio { grid-template-columns: minmax(0, 1fr); }
+  .project-tile { min-height: min(76svh, 125vw); }
+  .project-tile:first-child { padding-top: 68px; }
+}
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100%; max-height: none; width: min(540px,100%); max-width: none; padding: 33px 32px; border: none; color: black; background: white; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete; }
 .drawer:not([open]) { display: none; }
 .drawer[open] { transform: translateX(0); }
@@ -123,10 +118,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .actions { gap: 12px; font-size: 10px; }
   .search { position: fixed; inset: auto 0 env(safe-area-inset-bottom); width: 100%; background: #000; color: #fff; }
   .search input { height: 44px; padding: 0 20px; border: 0; border-bottom: 1px solid #333; font-size: 16px; animation: show-mobile-search .35s ease both; }
-  .prev { left: 4px; }.next { right: 4px; }
-  .hero .tiles:has(.tile:nth-child(2)) .tile:nth-child(2) { display:none; }
-  .collections .tiles { height: 118vw; }
-  .collections .tiles:has(.tile:nth-child(2)) { height: 70vw; }
 }
 @keyframes show-mobile-search { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) {
@@ -148,38 +139,16 @@ body:has(dialog[open]) { overflow: hidden; }
     <button type="button" data-open="resume">РЕЗЮМЕ</button>
   </nav>
 </header>
-<main>
-  <section class="hero" aria-label="Карусель коллекций" aria-roledescription="карусель">
-    <button class="arrow prev" type="button" aria-label="Предыдущий баннер"></button>
-    <button class="arrow next" type="button" aria-label="Следующий баннер"></button>
-  </section>
-  <section class="collections" aria-label="Коллекции"></section>
+<main class="portfolio" aria-label="Проекты">
+  <div class="project-tile"><span>FOLD</span></div>
+  <div class="project-tile"><span>ULTIMA YANDEX EDA</span></div>
+  <div class="project-tile wide"><span>INTERNATIONAL YANDEX ADS</span></div>
+  <a class="project-tile" id="pop-up-project" href="./pop-up-spaces.html">
+    <img src="https://files.mediiia.ru/projectimages/2227/97da70a634d949ae915fa4dcb636ba9d/493e3e0a04e54df4880f0f6110b89322900x1270.jpg" alt="" loading="lazy" decoding="async">
+    <span>ЭФЕМЕРНЫЕ ПОП-АП ПРОСТРАНСТВА ФРАНЦУЗСКИХ ФЭШН-БРЕНДОВ</span>
+  </a>
+  <div class="project-tile"><span>OCUS</span></div>
 </main>
-<footer class="footer">
-  ПОДПИСКА НА НОВОСТНУЮ РАССЫЛКУ
-  <a href="https://limestore.com/ru_ru#subscribe">Подписаться</a>
-  <div class="columns">
-    <section>ПОМОЩЬ
-      <a href="https://limestore.com/ru_ru/help?menu=406">Сделать покупку в LIMÉ</a>
-      <a href="https://limestore.com/ru_ru/help?menu=407">Оплата</a>
-      <a href="https://limestore.com/ru_ru/help?menu=408">Доставка</a>
-      <a href="https://limestore.com/ru_ru/help?menu=409">Обмен и возврат</a>
-      <a href="https://limestore.com/ru_ru/gift_card">Подарочная карта</a>
-    </section>
-    <section>КОНТАКТЫ
-      <a href="https://limestore.com/ru_ru?menu=484#subscribe">Рассылка</a>
-      <a href="https://limestore.com/ru_ru/contacts?menu=9915">Обратная связь</a>
-      <a href="https://t.me/limestorecom">Telegram</a>
-      <a href="https://vk.ru/limestorecom">VK</a>
-    </section>
-    <section>КОМПАНИЯ
-      <a href="https://limestore.com/ru_ru/about?menu=415">О компании</a>
-      <a href="https://limestore.com/ru_ru/shops?menu=416">Магазины</a>
-      <a href="https://limestore.com/m?utm_source=site">Скачать приложение</a>
-    </section>
-  </div>
-  РЕГИОН <a href="https://limestore.com/ru_ru">RU | RUB</a>
-</footer>
 <dialog id="profile" class="drawer account" aria-labelledby="profile-title" data-view="home">
   <div class="account-top">
     <div class="account-site-nav">
@@ -260,96 +229,12 @@ body:has(dialog[open]) { overflow: hidden; }
 </dialog>
 <script>
 const official = 'https://limestore.com/ru_ru';
-const cdn = 'https://a.cdn.lime-shine.com/2026/11/';
-const campaign = [
-  [['НОВИНКИ','25/cfe185032a73722d5ecb4f2db8622102ed98539d.jpg','25/8d85237638cd61494e25868ec5067ca596dce166.jpg']],
-  [['ТОПЫ','25/78dba760befddce77dbbc955192ab326037df624.jpg','25/75e78932585147f6d3ecad1f996960ac563ebd3e.jpg'],['ОБУВЬ','26/6399b23b8994d0205e43606b055ab2e934425cf9.jpg','25/9da8e59d8caf64f2d21314952b62a7ec15a194ca.jpg']],
-  [['HOME','18/ca594e66dc7335ac4a9629c72f4c1d459193af12.JPG','18/4e2434137bfcbe1aa0b1e4a436d0cfd70f74e949.jpg']],
-  [['НОВИНКИ','25/3f131ba178bf9ab08a45b90066bbfde29de2dcc3.jpg','25/fa14d53d15740357cce8d7eb86ea1b93567787c7.jpg']],
-  [['АКСЕССУАРЫ','26/e34eaee442833d6c452c8f7da35ac32a268f910a.jpg','26/4e607926600070af4c15ad56f02ff6a4dc87ac58.jpg'],['ОБУВЬ','26/a8a9231ec0512aca1e84484ca99cabfb26ade246.jpg','26/1394b36708cb30336327ecbb2549376b33b602d6.jpg']],
-  [['HOME','18/e41b8f645dafa53815c84345fa385738797f36ac.JPG','18/69df72b22fc2934d5531636b54235a66de3e.jpg']],
-  [['EDITORIAL','18/f26ab946514870ca3e0ef75225dadecfa0bb893f.JPG','18/b568eadb7dc04b8f3a61808674b8c844ba5249f4.jpg']],
-];
 function searchUrl(query) { return official + '/search/' + encodeURIComponent(query.trim()); }
-function makeTiles(items, eager) {
-  const tiles = document.createElement('div');
-  tiles.className = 'tiles';
-  for (const [label, desktop, mobile] of items) {
-    const link = document.createElement('a');
-    link.className = 'tile';
-    link.href = searchUrl(label.toLowerCase());
-    const picture = document.createElement('picture');
-    const source = document.createElement('source');
-    source.media = '(max-width: 991px)';
-    source.srcset = cdn + mobile + '?w=960&q=85';
-    const image = document.createElement('img');
-    image.src = cdn + desktop + '?w=1440&q=85';
-    image.srcset = [1024,1440,1920,2560].map(width => cdn + desktop + '?w=' + width + '&q=85 ' + width + 'w').join(', ');
-    image.sizes = items.length > 1 ? '50vw' : '100vw';
-    image.alt = '';
-    image.loading = eager ? 'eager' : 'lazy';
-    image.decoding = 'async';
-    const caption = document.createElement('span');
-    caption.className = 'caption';
-    caption.textContent = label;
-    picture.append(source, image);
-    link.append(picture, caption);
-    tiles.append(link);
-  }
-  return tiles;
-}
-const hero = document.querySelector('.hero');
-const slides = campaign.slice(0, 3).map((items, index) => {
-  const slide = document.createElement('div');
-  slide.className = 'slide';
-  slide.append(makeTiles(items, index === 0));
-  hero.prepend(slide);
-  return slide;
-});
-document.querySelector('.collections').append(...campaign.slice(3).map(items => makeTiles(items, false)));
-let current = 0;
-let motions = [];
-function showSlide(index) {
-  const next = (index + slides.length) % slides.length;
-  const previous = slides[current];
-  const direction = index > current ? 1 : -1;
-  for (const motion of motions) motion.cancel();
-  motions = [];
-  slides.forEach((slide, position) => {
-    slide.classList.remove('outgoing');
-    slide.classList.toggle('current', position === next);
-    slide.inert = position !== next;
-  });
-  if (next !== current && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    previous.classList.add('outgoing');
-    const options = { duration: 360, easing: 'ease-out' };
-    const outgoing = previous.animate({ transform: ['translateX(0)', `translateX(${-100 * direction}%)`] }, options);
-    const incoming = slides[next].animate({ transform: [`translateX(${100 * direction}%)`, 'translateX(0)'] }, options);
-    outgoing.onfinish = () => previous.classList.remove('outgoing');
-    motions = [outgoing, incoming];
-  }
-  current = next;
-}
-showSlide(0);
-hero.querySelector('.prev').onclick = () => showSlide(current - 1);
-hero.querySelector('.next').onclick = () => showSlide(current + 1);
-hero.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') showSlide(current - 1);
-  if (event.key === 'ArrowRight') showSlide(current + 1);
-});
-let touchOrigin;
-hero.addEventListener('touchstart', event => { touchOrigin = event.changedTouches[0].clientX; }, { passive: true });
-hero.addEventListener('touchend', event => {
-  const distance = event.changedTouches[0].clientX - touchOrigin;
-  if (Math.abs(distance) > 60) showSlide(current - Math.sign(distance));
-}, { passive: true });
 const header = document.querySelector('.site-header');
 const search = document.querySelector('.search');
 const field = search.querySelector('input');
 const searchButton = header.querySelector('[data-search]');
 const compactSearch = matchMedia('(max-width: 991px)');
-function updateHeader() { header.classList.toggle('solid', scrollY > hero.offsetHeight - header.offsetHeight); }
-window.addEventListener('scroll', updateHeader, { passive: true });
 function setSearch(visible, restoreFocus = false) {
   search.hidden = !visible;
   searchButton.hidden = visible && !compactSearch.matches;
@@ -501,7 +386,6 @@ addressForm.addEventListener('submit', event => {
   }
 });
 renderAddresses();
-updateHeader();
 </script>
 </body>
 </html>
