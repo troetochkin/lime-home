@@ -59,7 +59,7 @@ a { color: inherit; text-decoration: none; }
 .account { overflow: hidden; }
 .account-top { display: contents; }
 .account-site-nav { order: 0; flex: none; display: flex; align-items: center; gap: 24px; min-height: 57px; padding: 10px 32px; background: #fff; color: #000; }
-.account-site-nav .actions { margin-left: auto; }
+.account-site-nav .actions { display: flex; gap: 25px; margin-left: auto; }
 .account-site-nav .account-exit { font-size: 20px; width: 24px; height: 28px; }
 .account-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .account-head h1 { margin: 0; font-size: 12px; }
@@ -106,6 +106,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 991px) {
   .drawer.account { padding: 0; }
   .account-site-nav { order: 3; min-height: 52px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); gap: 12px; background: #000; color: #fff; }
+  .account-site-nav .actions { gap: 12px; }
   .account-site-nav .account-exit { display: none; }
   .account-head { order: 1; flex: none; position: relative; width: auto; height: 56px; overflow: visible; clip-path: none; display: grid; place-items: center; background: #fff; }
   .account-head .close { display: block; top: 50%; right: 12px; transform: translateY(-50%); }
