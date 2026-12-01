@@ -74,6 +74,28 @@ a { color: inherit; text-decoration: none; }
 .account-form input { width: 100%; min-height: 42px; border: 1px solid #aaa; border-radius: 0; padding: 8px 12px; }
 .account-save { background: #000; color: #fff; min-height: 44px; margin-top: 6px; }
 .account-back { display: none; }
+.account-layout { padding-top: 40px; }
+.account-content { width: min(100%, 484px); justify-self: center; }
+.account-content h2 { min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 12px; margin: 0; text-transform: uppercase; }
+.account-form, .account-empty, .account-addresses { margin-inline: 16px; }
+.account-form { gap: 24px; }
+.account-form label { gap: 2px; min-height: 45px; font-size: 14px; color: #777; border-bottom: 1px solid #aaa; }
+.account-form input { min-height: 28px; border: 0; padding: 2px 0; color: #111; background: transparent; }
+.account-form label:focus-within { border-color: #111; }
+.account-form input:focus { outline: none; }
+.account-save, .account-action { display: grid; place-items: center; width: 100%; background: #000; color: #fff; min-height: 36px; font-size: 12px; text-transform: uppercase; margin: 0; }
+.account-empty { margin-top: 112px; text-align: center; }
+.account-empty strong { font-size: 14px; font-weight: 400; }
+.account-empty p { margin: 12px 0 32px; }
+.account-addresses { margin-top: 24px; }
+.account-address-list { padding: 0; list-style: none; margin: 0 0 24px; }
+.account-address-list li { padding: 14px 0; border-top: 1px solid #ddd; white-space: pre-line; }
+.account-addresses form { margin-inline: 0; }
+@media (max-width: 991px) {
+  .account-content > section > h2 { height: 1px; min-height: 0; overflow: hidden; position: absolute; clip-path: inset(50%); }
+  .account-empty { margin-top: 104px; }
+  [data-account-panel="details"] .account-form { margin-inline: 0; }
+}
 @keyframes account-detail { from { opacity: 0; transform: translateX(14px); } }
 .account-content > section { animation: account-detail .25s ease-out both; }
 @media (max-width: 991px) {
@@ -174,20 +196,43 @@ body:has(dialog[open]) { overflow: hidden; }
     </div>
     <div class="account-content">
       <section data-account-panel="details" hidden>
-        <h2 tabindex="-1">Личные данные</h2>
+        <h2 tabindex="-1">Профиль</h2>
         <form class="account-form">
-          <label>Имя<input name="firstName" autocomplete="given-name"></label>
-          <label>Фамилия<input name="lastName" autocomplete="family-name"></label>
-          <label>Телефон<input name="phone" type="tel" autocomplete="tel"></label>
-          <label>E-mail<input name="email" type="email" autocomplete="email"></label>
-          <label>Город / населенный пункт<input name="city" autocomplete="address-level2"></label>
-          <button type="submit" class="account-save">СОХРАНИТЬ</button>
+          <label>Имя<input readonly name="firstName" autocomplete="given-name"></label>
+          <label>Фамилия<input readonly name="lastName" autocomplete="family-name"></label>
+          <label>Телефон<input readonly name="phone" type="tel" autocomplete="tel"></label>
+          <label>E-mail<input readonly name="email" type="email" autocomplete="email"></label>
+          <label>Город / населенный пункт<input readonly name="city" autocomplete="address-level2"></label>
+          <button type="button" class="account-action" id="edit-account">Редактировать</button>
+          <button type="submit" class="account-save" hidden>Сохранить</button>
           <span role="status"></span>
         </form>
       </section>
-      <section data-account-panel="orders" hidden><h2 tabindex="-1">Заказы</h2><p>Здесь пока нет заказов.</p></section>
-      <section data-account-panel="returns" hidden><h2 tabindex="-1">Возвраты</h2><p>Здесь пока нет возвратов.</p></section>
-      <section data-account-panel="addresses" hidden><h2 tabindex="-1">Адреса</h2><p>Здесь пока нет сохранённых адресов.</p></section>
+      <section data-account-panel="orders" hidden>
+        <h2 tabindex="-1">Заказы</h2>
+        <div class="account-empty"><strong>ПОКА НЕТ ПОКУПОК</strong><p>Здесь появляются ваши онлайн-заказы и покупки в магазинах LIME</p><button type="button" class="account-action" id="account-catalog">Перейти в каталог</button></div>
+      </section>
+      <section data-account-panel="returns" hidden>
+        <h2 tabindex="-1">Возвраты</h2>
+        <div class="account-empty"><strong>ВОЗВРАТОВ ПОКА НЕТ</strong><p>Выберите покупку, если хотите оформить возврат</p><button type="button" class="account-action" id="account-purchase">Выбрать покупку</button></div>
+      </section>
+      <section data-account-panel="addresses" hidden>
+        <h2 tabindex="-1">Адреса</h2>
+        <div class="account-addresses">
+          <ul class="account-address-list" aria-label="Сохранённые адреса"></ul>
+          <button type="button" class="account-action" id="add-address">Добавить адрес</button>
+          <form class="account-form" id="address-form" hidden>
+            <label>Имя<input name="firstName" required autocomplete="given-name"></label>
+            <label>Фамилия<input name="lastName" required autocomplete="family-name"></label>
+            <label>Телефон<input name="phone" type="tel" autocomplete="tel"></label>
+            <label>Адрес<input name="address" required autocomplete="street-address"></label>
+            <label>Квартира<input name="apartment" autocomplete="address-line2"></label>
+            <button type="submit" class="account-save">Сохранить</button>
+            <button type="button" id="cancel-address">Отмена</button>
+            <span role="status"></span>
+          </form>
+        </div>
+      </section>
     </div>
   </div>
 </dialog>
@@ -335,8 +380,20 @@ const accountForm = account.querySelector('.account-form');
 const accountName = account.querySelector('#account-name');
 const accountStatus = accountForm.querySelector('[role="status"]');
 const accountKey = 'lime-home.profile';
+const editAccount = account.querySelector('#edit-account');
+const saveAccount = accountForm.querySelector('[type=submit]');
+function setAccountEditing(editing) {
+  editAccount.hidden = editing;
+  saveAccount.hidden = !editing;
+  accountForm.querySelectorAll('input').forEach(input => { input.readOnly = !editing; });
+  if (editing) accountForm.querySelector('input').focus();
+}
+editAccount.onclick = () => setAccountEditing(true);
+
 function showAccountView(view) {
   account.dataset.view = view;
+  const panel = account.querySelector(`[data-account-panel="${view}"]`);
+  account.querySelector('#profile-title').textContent = panel?.querySelector('h2').textContent.toUpperCase() || 'ПРОФИЛЬ';
   account.querySelector('.account-back').hidden = view === 'home';
   account.querySelectorAll('[data-account-view]').forEach(button => {
     if (button.dataset.accountView === view) button.setAttribute('aria-current', 'true');
@@ -361,6 +418,8 @@ accountForm.addEventListener('submit', event => {
   try {
     localStorage.setItem(accountKey, JSON.stringify(data));
     displayAccountName(data);
+    setAccountEditing(false);
+    editAccount.focus();
     accountStatus.textContent = 'Данные сохранены в этом браузере.';
   } catch {
     accountStatus.textContent = 'Браузер не разрешил сохранить данные.';
@@ -375,6 +434,43 @@ account.querySelector('.account-back').onclick = () => {
   account.querySelector(`[data-account-view="${previous}"]`).focus();
 };
 account.addEventListener('close', () => showAccountView('home'));
+account.querySelector('#account-catalog').onclick = () => account.close();
+account.querySelector('#account-purchase').onclick = () => showAccountView('orders');
+const addressKey = 'lime-home.addresses';
+const addressForm = account.querySelector('#address-form');
+const addAddress = account.querySelector('#add-address');
+let addresses = [];
+try { addresses = JSON.parse(localStorage.getItem(addressKey) || '[]'); } catch {}
+function renderAddresses() {
+  const list = account.querySelector('.account-address-list');
+  list.replaceChildren(...addresses.map(entry => {
+    const row = document.createElement('li');
+    row.textContent = [[entry.firstName, entry.lastName].join(' '), entry.address, entry.apartment, entry.phone].filter(Boolean).join('\n');
+    return row;
+  }));
+}
+function editAddress(editing) {
+  addressForm.hidden = !editing;
+  addAddress.hidden = editing;
+  if (editing) addressForm.querySelector('input').focus();
+  else addAddress.focus();
+}
+addAddress.onclick = () => editAddress(true);
+account.querySelector('#cancel-address').onclick = () => editAddress(false);
+addressForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const next = [...addresses, Object.fromEntries(new FormData(addressForm))];
+  try {
+    localStorage.setItem(addressKey, JSON.stringify(next));
+    addresses = next;
+    renderAddresses();
+    addressForm.reset();
+    editAddress(false);
+  } catch {
+    addressForm.querySelector('[role=status]').textContent = 'Браузер не разрешил сохранить адрес.';
+  }
+});
+renderAddresses();
 updateHeader();
 </script>
 </body>
