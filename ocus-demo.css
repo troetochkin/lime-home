@@ -14,6 +14,31 @@ html, body {
   aspect-ratio: 2752 / 1536;
   background: url("ocus-device.png") center / 100% 100% no-repeat;
 }
+.mockup {
+  isolation: isolate;
+}
+.mockup::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("ocus-screen-filter.png") top center / 100% auto no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .mockup { scale: 1.2; }
+
+  .layer[data-rounded-clip] {
+    clip-path: inset(0 round var(--layer-radius));
+  }
+  .surface[style*="backdrop-filter"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .surface[style^="filter:blur"], .surface[style^=" filter:blur"] {
+    display: none;
+  }
+}
 .glass {
   position: absolute;
   left: 42.6235%;

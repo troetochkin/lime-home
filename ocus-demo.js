@@ -654,6 +654,12 @@ async function show(id, options = {}) {
     const viewport = document.createElement('div');
     viewport.className = 'frame-viewport';
     viewport.innerHTML = frame.markup;
+    for (const layer of viewport.querySelectorAll('.layer[style*="overflow:hidden"]')) {
+      const radius = layer.style.borderRadius;
+      if (!radius || radius === '0px') continue;
+      layer.dataset.roundedClip = '';
+      layer.style.setProperty('--layer-radius', radius);
+    }
     const notch = window.ocusNotches?.[id];
     if (notch) viewport.querySelector('[data-layer="1:' + notch + '"]')?.remove();
     const fixedLayers = viewport.querySelectorAll(':scope > .layer > [data-fixed]');
