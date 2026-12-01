@@ -15,12 +15,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
 .site-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 32px; padding: 10px 32px; min-height: 57px; color: white; transition: background .25s, color .25s; }
-.site-header.solid, .site-header:focus-within:has(form:not([hidden])) { background: white; color: black; }
+.site-header.solid { background: white; color: black; }
 .logo { display: block; width: 100px; flex: none; }
 .logo svg { display: block; width: 100%; }
 .actions { margin-left: auto; display: flex; align-items: center; gap: 25px; font-size: 11px; }
-.search { margin-left: auto; width: min(420px, 42vw); border-bottom: 1px solid; display: flex; gap: 12px; }
-.search input { width: 100%; min-width: 0; padding: 8px 0; outline-offset: 3px; border: 0; background: transparent; }
+.search { width: 140px; margin: 0; }
+.search input { display: block; width: 100%; height: 24px; padding: 0 0 4px; outline: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; font-size: 13px; animation: show-search .2s ease both; }
+.search input::placeholder { color: #888; opacity: 1; }
+@keyframes show-search { from { opacity: 0; } }
 .hero { position: relative; height: 100svh; overflow: hidden; background: #202020; }
 .slide { position: absolute; inset: 0; visibility: hidden; }
 .slide.current, .slide.outgoing { visibility: visible; }
@@ -60,13 +62,14 @@ body:has(dialog[open]) { overflow: hidden; }
   .logo { width: 68px; }
   .drawer { width: 100%; padding: 24px 20px; }
   .actions { gap: 12px; font-size: 10px; }
-  .search { width: auto; flex: 1; }
-  .site-header:has(form:not([hidden])) .actions { display: none; }
+  .search { position: fixed; inset: auto 0 env(safe-area-inset-bottom); width: 100%; background: #000; color: #fff; }
+  .search input { height: 44px; padding: 0 20px; border: 0; border-bottom: 1px solid #333; font-size: 16px; animation: show-mobile-search .35s ease both; }
   .prev { left: 4px; }.next { right: 4px; }
   .hero .tiles:has(.tile:nth-child(2)) .tile:nth-child(2) { display:none; }
   .collections .tiles { height: 118vw; }
   .collections .tiles:has(.tile:nth-child(2)) { height: 70vw; }
 }
+@keyframes show-mobile-search { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
@@ -77,12 +80,11 @@ body:has(dialog[open]) { overflow: hidden; }
   <a class="logo" href="./index.html" aria-label="LIMÉ">
     <svg viewBox="0 0 512.3 184.31" aria-hidden="true"><path fill="currentColor" d="M330.27,77.28h.32c-.8,12-.8,16.7-.8,23.6l.16,83.81h29.54l-.64-148.83H320.16L275.52,149.21,230.89,35.86H190.76l-.65,148.83h27.78l.16-84.61a194.33,194.33,0,0,0-1-22.8h.32a106.31,106.31,0,0,0,6.42,20.55l34.52,86.37h31l34.36-84.92A131.23,131.23,0,0,0,330.27,77.28Zm52.18-66v6.26l130-10.92.16-6.26Zm-.32,173.39h130V158.52H411.35V122.88h98.09V96.39H411.35V62H512.17V35.86h-130Zm-246.44,0h29.22V35.86H135.69ZM30.37,35.86H.35V184.69H120V157.87H30.37Z" transform="translate(-.35 -.38)"/></svg>
   </a>
-  <form class="search" role="search" hidden>
-    <input type="search" aria-label="Поиск" placeholder="Поиск" required autocomplete="off">
-    <button type="button" class="dismiss-search" aria-label="Закрыть поиск">✕</button>
-  </form>
   <nav class="actions" aria-label="Быстрый доступ">
-    <button type="button" data-search>ПОИСК</button>
+    <button type="button" data-search aria-expanded="false" aria-controls="site-search">ПОИСК</button>
+    <form class="search" id="site-search" role="search" hidden>
+      <input type="search" name="search" aria-label="Поиск" placeholder="Поиск" autocomplete="on" enterkeyhint="search">
+    </form>
     <button type="button" data-open="profile">ПРОФИЛЬ</button>
     <button type="button" data-open="resume">РЕЗЮМЕ</button>
   </nav>
@@ -224,28 +226,42 @@ hero.addEventListener('touchend', event => {
 const header = document.querySelector('.site-header');
 const search = document.querySelector('.search');
 const field = search.querySelector('input');
-const searchButtons = document.querySelectorAll('[data-search]');
-function updateHeader() { header.classList.toggle('solid', scrollY > hero.offsetHeight - header.offsetHeight || !search.hidden); }
+const searchButton = header.querySelector('[data-search]');
+const compactSearch = matchMedia('(max-width: 991px)');
+function updateHeader() { header.classList.toggle('solid', scrollY > hero.offsetHeight - header.offsetHeight); }
 window.addEventListener('scroll', updateHeader, { passive: true });
-function setSearch(visible) {
+function setSearch(visible, restoreFocus = false) {
   search.hidden = !visible;
-  header.querySelector('[data-search]').hidden = visible;
-  updateHeader();
+  searchButton.hidden = visible && !compactSearch.matches;
+  searchButton.setAttribute('aria-expanded', String(visible));
   if (visible) field.focus();
-  else header.querySelector('[data-search]').focus();
+  else {
+    field.value = '';
+    if (restoreFocus) searchButton.focus();
+  }
 }
 function closeDrawer() { document.querySelector('dialog[open]')?.close(); }
-searchButtons.forEach(button => button.onclick = () => { closeDrawer(); setSearch(true); });
-search.querySelector('.dismiss-search').onclick = () => setSearch(false);
+searchButton.onclick = () => setSearch(search.hidden);
+compactSearch.addEventListener('change', () => { if (!search.hidden) setSearch(false); });
+document.addEventListener('pointerdown', event => {
+  if (!search.hidden && !search.contains(event.target) && !searchButton.contains(event.target)) setSearch(false);
+});
+search.addEventListener('focusout', event => {
+  if (event.relatedTarget && !search.contains(event.relatedTarget) && event.relatedTarget !== searchButton) setSearch(false);
+});
 search.addEventListener('submit', event => {
   event.preventDefault();
   if (field.value.trim()) location.assign(searchUrl(field.value));
 });
 search.addEventListener('keydown', event => {
-  if (event.key === 'Escape') setSearch(false);
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  if (field.value) field.value = '';
+  else setSearch(false, true);
 });
 document.querySelectorAll('[data-open]').forEach(button => {
   button.onclick = () => {
+    if (!search.hidden) setSearch(false);
     closeDrawer();
     document.getElementById(button.dataset.open).showModal();
   };
