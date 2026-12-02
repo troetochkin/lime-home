@@ -46,8 +46,8 @@ a { color: inherit; text-decoration: none; }
   height: max(100cqh, calc(100cqw / var(--video-ratio)));
   border: 0;
 }
-#yandex-ads-project .project-preview { --video-ratio: calc(16 / 9); opacity: 1; }
-#yandex-ads-project .project-preview iframe { opacity: .48; }
+#yandex-ads-project .project-preview { --video-ratio: calc(16 / 9); }
+#pop-up-project img { scale: 1.015; }
 .project-tile span {
   max-width: 260px;
   text-decoration: underline;
@@ -184,7 +184,6 @@ body:has(dialog[open]) { overflow: hidden; }
     <span>ULTIMA YANDEX EDA</span>
   </a>
   <a class="project-tile wide" id="yandex-ads-project" href="./yandex-ads.html">
-    <img src="./yandex-ads-thumb.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
     <div class="project-preview" aria-hidden="true">
       <iframe src="https://kinescope.io/embed/s1KHfPd8dn9Ys6ecRSSU42?background=1&amp;playsinline=1" title="Превью Yandex Ads" allow="autoplay; encrypted-media" tabindex="-1" loading="lazy"></iframe>
     </div>
