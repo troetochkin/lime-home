@@ -31,7 +31,14 @@ controls.position.value = String(figures.length);
 
 try {
   const saved = JSON.parse(localStorage.getItem(key) || '[]');
-  if (Array.isArray(saved)) drafts = saved.filter(item => item && !published.has(item.id));
+  if (Array.isArray(saved)) {
+    const isPopUpCase = location.pathname.endsWith('/pop-up-spaces.html');
+    drafts = saved.filter(item => {
+      if (!item || published.has(item.id)) return false;
+      const body = item.body.toLowerCase().replace(/\s+/g, ' ').replace(/[–—−]/g, '-').replace(/\s*-\s*/g, '-').trim();
+      return !isPopUpCase || !body.startsWith('я сделал книгу-исследование о эфемерных поп-ап пространствах');
+    });
+  }
 } catch {}
 
 function render() {
