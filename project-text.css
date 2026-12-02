@@ -1,8 +1,17 @@
+.project-catalog { --text-inset: 32px; }
+.project-catalog .catalog-media { margin-inline: 0; }
+.project-catalog :is(.catalog-heading, .catalog-caption, .catalog-text, .project-editor) {
+  padding-inline: var(--text-inset);
+}
+@media (max-width: 991px) {
+  .project-catalog { --text-inset: 24px; }
+}
+
 .project-catalog .catalog-text {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: clamp(24px, 4vw, 64px) clamp(20px, 4vw, 64px);
+  padding-block: clamp(24px, 4vw, 64px);
   text-align: left;
   font-size: 11px;
   font-weight: 400;
@@ -23,7 +32,7 @@
   widows: 2;
 }
 .catalog-text > a { display: inline-block; margin-top: 1rem; }
-.project-editor { padding: 24px clamp(20px, 4vw, 64px); font-size: 13px; }
+.project-editor { padding-block: 24px; font-size: 13px; }
 .project-editor summary { cursor: pointer; }
 .project-editor form { display: grid; gap: 12px; max-width: 640px; margin-block: 16px; }
 .project-editor label { display: grid; gap: 4px; }
