@@ -27,10 +27,16 @@ a { color: inherit; text-decoration: none; }
 .project-tile { position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; min-height: 100svh; padding: 18px; text-align: center; font-size: 11px; line-height: 1.3; background: #050505; }
 .project-tile.wide { grid-column: 1 / -1; }
 .project-tile :is(img, video) { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .48; }
-#ultima-project { container-type: size; }
-#ultima-project iframe {
+.ultima-preview {
   position: absolute;
   z-index: -2;
+  inset: 0;
+  container-type: size;
+  opacity: .48;
+  pointer-events: none;
+}
+.ultima-preview iframe {
+  position: absolute;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
@@ -38,8 +44,6 @@ a { color: inherit; text-decoration: none; }
   width: max(100cqw, calc(100cqh * 160 / 83));
   height: max(100cqh, calc(100cqw * 83 / 160));
   border: 0;
-  opacity: .48;
-  pointer-events: none;
 }
 .project-tile span {
   max-width: 260px;
@@ -171,7 +175,9 @@ body:has(dialog[open]) { overflow: hidden; }
     <span>SET GARMENT</span>
   </a>
   <a class="project-tile" id="ultima-project" href="./ultima.html">
-    <iframe src="https://kinescope.io/embed/2R4hG5xYyM9D58Ss4quynM?background=1&amp;playsinline=1&amp;quality=1080p" title="Превью ULTIMA YANDEX EDA" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>
+    <div class="ultima-preview" aria-hidden="true">
+      <iframe src="https://kinescope.io/embed/2R4hG5xYyM9D58Ss4quynM?background=1&amp;playsinline=1&amp;quality=1080p" title="Превью ULTIMA YANDEX EDA" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>
+    </div>
     <span>ULTIMA YANDEX EDA</span>
   </a>
   <div class="project-tile wide"><span>INTERNATIONAL YANDEX ADS</span></div>
