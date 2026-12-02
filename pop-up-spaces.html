@@ -138,6 +138,8 @@ body { background: #000; }
   .catalog-caption { padding-inline: 12px; }
 }
 </style>
+<link rel="stylesheet" href="./project-text.css">
+<script type="module" src="./project-text.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -156,7 +158,6 @@ body { background: #000; }
 <main class="project-catalog">
   <header class="catalog-heading">
     <h1>Эфемерные поп-ап пространства как метод взаимодействия французских брендов</h1>
-    <a href="./index.html#pop-up-project">Все проекты</a>
   </header>
   <div class="catalog-media">
   <figure class="catalog-cover"><img src="pop-up-cover.png" alt="Обложка исследования" width="1728" height="964" fetchpriority="high"><figcaption class="catalog-caption">Обложка исследования</figcaption></figure>
@@ -181,6 +182,20 @@ body { background: #000; }
   <figure><img src="pop-up-spread-05.png" alt="Schiaparelli, разворот справа" width="1728" height="972" loading="lazy" decoding="async"></figure>
   <figure class="catalog-video"><iframe src="https://kinescope.io/embed/dL8fS5hk6DSxbdWhqAZb3R" title="Видео проекта 7" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></figure>
   </div>
+  <details class="project-editor" data-project-editor>
+    <summary>Редактировать текст</summary>
+    <form>
+      <label>Место блока<select name="position"></select></label>
+      <label>Заголовок <input name="heading" placeholder="Необязательно"></label>
+      <label>Текст<textarea name="body" rows="6" required></textarea></label>
+      <div class="project-editor-actions">
+        <button type="submit">Добавить блок</button>
+        <button type="button" data-export>Скачать HTML</button>
+      </div>
+    </form>
+    <ul data-drafts></ul>
+    <p role="status" data-editor-status></p>
+  </details>
 </main>
 <dialog id="profile" class="drawer account" aria-labelledby="profile-title" data-view="home">
   <div class="account-top">

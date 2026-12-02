@@ -144,6 +144,8 @@ body { background: #fff; }
   .ocus-slide iframe { height: calc(100svh - 52px - env(safe-area-inset-bottom)); }
 }
 </style>
+<link rel="stylesheet" href="./project-text.css">
+<script type="module" src="./project-text.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -160,10 +162,24 @@ body { background: #fff; }
   </nav>
 </header>
 <main class="project-catalog">
-  <h1 class="visually-hidden">OCUS</h1>
+  <header class="catalog-heading"><h1>OCUS</h1></header>
   <figure class="ocus-slide">
     <iframe src="./ocus-demo.html?v=mobile" title="Интерактивный прототип OCUS"></iframe>
   </figure>
+  <details class="project-editor" data-project-editor>
+    <summary>Редактировать текст</summary>
+    <form>
+      <label>Место блока<select name="position"></select></label>
+      <label>Заголовок <input name="heading" placeholder="Необязательно"></label>
+      <label>Текст<textarea name="body" rows="6" required></textarea></label>
+      <div class="project-editor-actions">
+        <button type="submit">Добавить блок</button>
+        <button type="button" data-export>Скачать HTML</button>
+      </div>
+    </form>
+    <ul data-drafts></ul>
+    <p role="status" data-editor-status></p>
+  </details>
 </main>
 <dialog id="profile" class="drawer account" aria-labelledby="profile-title" data-view="home">
   <div class="account-top">

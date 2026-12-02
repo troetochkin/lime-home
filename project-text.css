@@ -1,0 +1,41 @@
+.project-catalog .catalog-text {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(24px, 4vw, 64px) clamp(20px, 4vw, 64px);
+  text-align: left;
+}
+.catalog-text h2 { margin: 0 0 1rem; }
+.catalog-copy {
+  column-count: 4;
+  column-gap: clamp(16px, 3vw, 48px);
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.project-catalog .catalog-copy p {
+  margin: 0 0 .75em;
+  font: inherit;
+  white-space: pre-line;
+  orphans: 2;
+  widows: 2;
+}
+.catalog-text > a { display: inline-block; margin-top: 1rem; }
+.project-editor { padding: 24px clamp(20px, 4vw, 64px); font-size: 13px; }
+.project-editor summary { cursor: pointer; }
+.project-editor form { display: grid; gap: 12px; max-width: 640px; margin-block: 16px; }
+.project-editor label { display: grid; gap: 4px; }
+.project-editor :is(input, textarea, select, button) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  padding: 8px;
+}
+.project-editor select option { color: #000; background: #fff; }
+.project-editor button { cursor: pointer; }
+.project-editor-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-editor li { margin-block: 8px; overflow-wrap: anywhere; }
+.project-editor li button { margin-inline-start: 8px; }
+@media (max-width: 760px) { .catalog-copy { column-count: 2; } }
+@media (max-width: 440px) { .catalog-copy { column-count: 1; } }
