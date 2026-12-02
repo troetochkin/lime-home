@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTERNATIONAL YANDEX ADS — LIMÉ</title>
+<style>
+@import url("https://a.cdn.lime-shine.com/front/b21b8a7c4b277aaea15db68c042585b60c463b5b/_nuxt/entry.DBV28vqx.css");
+:root { font: 13px Pragmatica, Arial, sans-serif; color: #080808; background: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+.site-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 32px; padding: 10px 32px; min-height: 57px; color: white; transition: background .25s, color .25s; }
+.site-header.solid { background: white; color: black; }
+.logo { display: block; width: 100px; flex: none; }
+.logo svg { display: block; width: 100%; }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 25px; font-size: 11px; }
+.search { width: 140px; margin: 0; }
+.search input { display: block; width: 100%; height: 24px; padding: 0 0 4px; outline: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; font-size: 13px; animation: show-search .2s ease both; }
+.search input::placeholder { color: #888; opacity: 1; }
+@keyframes show-search { from { opacity: 0; } }
+.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100%; max-height: none; width: min(540px,100%); max-width: none; padding: 33px 32px; border: none; color: black; background: white; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete; }
+.drawer:not([open]) { display: none; }
+.drawer[open] { transform: translateX(0); }
+.drawer::backdrop { background: transparent; transition: background .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete; }
+.drawer[open]::backdrop { background: #0008; }
+@starting-style {
+  .drawer[open] { transform: translateX(100%); }
+  .drawer[open]::backdrop { background: transparent; }
+}
+.drawer h1 { font-size: 16px; font-weight: 400; margin: 0 44px 36px 0; }
+.close { position: absolute; top: 25px; right: 27px; width: 34px; height: 34px; font-size: 26px; font-weight: 300; }
+.drawer nav { display: grid; gap: 16px; overflow: auto; text-align: left; }
+.drawer nav button { text-align: left; }
+.drawer .spacer { margin-top: 32px; }
+.drawer .outline { border: 1px solid; padding: 12px 26px; width: fit-content; }
+.account { inset: 0; width: 100%; padding: 0; }
+.account { overflow: hidden; }
+.account-top { display: contents; }
+.account-site-nav { order: 0; flex: none; display: flex; align-items: center; gap: 24px; min-height: 57px; padding: 10px 32px; background: #fff; color: #000; }
+.account-site-nav .actions { display: flex; gap: 25px; margin-left: auto; }
+.account-site-nav .account-exit { font-size: 20px; width: 24px; height: 28px; }
+.account-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.account-head h1 { margin: 0; font-size: 12px; }
+.account-head .close { display: none; }
+.account-layout { order: 2; flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 40px clamp(32px, 6.67vw, 96px); gap: 48px; }
+.account-list { max-width: 436px; }
+.account .account-nav { gap: 0; }
+.account-nav button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 60px; padding: 0 16px; border: 1px solid #ddd; border-bottom: 0; text-align: left; transition: background .1s ease-in-out; }
+.account-nav button:last-child { border-bottom: 1px solid #ddd; }
+.account-nav button:hover, .account-nav button[aria-current="true"] { background: #f4f4f4; }
+.account-help { display: grid; gap: 16px; margin: 32px 0; }
+.account .account-help a, .account-region { width: fit-content; }
+.account-content { min-width: 0; max-width: 560px; }
+.account-content h2 { font-size: 16px; font-weight: 400; margin: 0 0 24px; }
+.account-form { display: grid; gap: 18px; }
+.account-form label { display: grid; gap: 6px; }
+.account-form input { width: 100%; min-height: 42px; border: 1px solid #aaa; border-radius: 0; padding: 8px 12px; }
+.account-save { background: #000; color: #fff; min-height: 44px; margin-top: 6px; }
+.account-back { display: none; }
+.account-layout { padding-top: 40px; }
+.account-content { width: min(100%, 484px); justify-self: center; }
+.account-content h2 { min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 12px; margin: 0; text-transform: uppercase; }
+.account-form, .account-empty, .account-addresses { margin-inline: 16px; }
+.account-form { gap: 24px; }
+.account-form label { gap: 2px; min-height: 45px; font-size: 14px; color: #777; border-bottom: 1px solid #aaa; }
+.account-form input { min-height: 28px; border: 0; padding: 2px 0; color: #111; background: transparent; }
+.account-form label:focus-within { border-color: #111; }
+.account-form input:focus { outline: none; }
+.account-save, .account-action { display: grid; place-items: center; width: 100%; background: #000; color: #fff; min-height: 36px; font-size: 12px; text-transform: uppercase; margin: 0; }
+.account-empty { margin-top: 112px; text-align: center; }
+.account-empty strong { font-size: 14px; font-weight: 400; }
+.account-empty p { margin: 12px 0 32px; }
+.account-addresses { margin-top: 24px; }
+.account-address-list { padding: 0; list-style: none; margin: 0 0 24px; }
+.account-address-list li { padding: 14px 0; border-top: 1px solid #ddd; white-space: pre-line; }
+.account-addresses form { margin-inline: 0; }
+@media (max-width: 991px) {
+  .account-content > section > h2 { height: 1px; min-height: 0; overflow: hidden; position: absolute; clip-path: inset(50%); }
+  .account-empty { margin-top: 104px; }
+  [data-account-panel="details"] .account-form { margin-inline: 0; }
+}
+@keyframes account-detail { from { opacity: 0; transform: translateX(14px); } }
+.account-content > section { animation: account-detail .25s ease-out both; }
+@media (max-width: 991px) {
+  .drawer.account { padding: 0; }
+  .account-site-nav { order: 3; min-height: 52px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); gap: 12px; background: #000; color: #fff; }
+  .account-site-nav .actions { gap: 12px; }
+  .account-site-nav .account-exit { display: none; }
+  .account-head { order: 1; flex: none; position: relative; width: auto; height: 56px; overflow: visible; clip-path: none; display: grid; place-items: center; background: #fff; }
+  .account-head .close { display: block; top: 50%; right: 12px; transform: translateY(-50%); }
+  .account-layout { grid-template-columns: 1fr; padding: 8px 16px 40px; }
+  .account:not([data-view="home"]) .account-list,
+  .account[data-view="home"] .account-content { display: none; }
+  .account-back:not([hidden]) { display: block; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 28px; height: 32px; font-size: 24px; }
+}
+body:has(dialog[open]) { overflow: hidden; }
+@media (width <= 991px) {
+  .site-header { padding: 8px 16px; gap: 12px; min-height: 52px; }
+  .logo { width: 68px; }
+  .drawer { width: 100%; padding: 24px 20px; }
+  .actions { gap: 12px; font-size: 10px; }
+  .search { position: fixed; inset: auto 0 env(safe-area-inset-bottom); width: 100%; background: #000; color: #fff; }
+  .search input { height: 44px; padding: 0 20px; border: 0; border-bottom: 1px solid #333; font-size: 16px; animation: show-mobile-search .35s ease both; }
+}
+@keyframes show-mobile-search { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.site-header { color: #000; background: #fff; }
+body { background: #fff; }
+.project-catalog { padding-top: 57px; background: #fff; color: #000; }
+.catalog-heading { min-height: 108px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 24px 32px; }
+.catalog-heading h1 { margin: 0; font-size: 11px; font-weight: 400; line-height: 1.45; text-transform: uppercase; }
+.catalog-heading a, .catalog-text a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; font-size: 11px; }
+.catalog-media { display: grid; grid-template-columns: minmax(0, 1fr); }
+.catalog-cover { grid-column: 1 / -1; }
+.catalog-media figure { margin: 0; min-width: 0; }
+.catalog-media img, .catalog-video iframe { width: 100%; height: auto; display: block; }
+.catalog-media img { background: #fff; }
+.catalog-video { grid-column: 1 / -1; background: #fff; }
+.catalog-video iframe { aspect-ratio: 16 / 9; border: 0; }
+.catalog-caption { min-height: 54px; margin: 0; padding: 14px 32px; font-size: 11px; text-transform: uppercase; }
+.catalog-text { grid-column: 1 / -1; max-width: 610px; margin: auto; padding: 48px 32px; text-align: center; }
+.catalog-text h2 { font-size: 12px; font-weight: 400; text-transform: uppercase; margin: 0 0 16px; }
+.catalog-text p { margin: 0 0 14px; font-size: 12px; line-height: 1.5; }
+@media (max-width: 991px) {
+  .project-catalog { padding: 0 0 calc(52px + env(safe-area-inset-bottom)); }
+  .site-header { inset: auto 0 0; background: #000; color: #fff; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .site-header .search { bottom: calc(52px + env(safe-area-inset-bottom)); }
+  .catalog-heading { min-height: 97px; padding: 20px 24px; }
+  .catalog-media { margin-inline: 8px; }
+  .catalog-caption { padding-inline: 12px; }
+}
+.ads-gallery { margin-inline: 0; background: #000; }
+.ads-gallery iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+</style>
+<link rel="stylesheet" href="./project-text.css?v=three-lines">
+<script type="module" src="./project-text.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="./index.html#yandex-ads-project" aria-label="LIMÉ">
+    <svg viewBox="0 0 512.3 184.31" aria-hidden="true"><path fill="currentColor" d="M330.27,77.28h.32c-.8,12-.8,16.7-.8,23.6l.16,83.81h29.54l-.64-148.83H320.16L275.52,149.21,230.89,35.86H190.76l-.65,148.83h27.78l.16-84.61a194.33,194.33,0,0,0-1-22.8h.32a106.31,106.31,0,0,0,6.42,20.55l34.52,86.37h31l34.36-84.92A131.23,131.23,0,0,0,330.27,77.28Zm52.18-66v6.26l130-10.92.16-6.26Zm-.32,173.39h130V158.52H411.35V122.88h98.09V96.39H411.35V62H512.17V35.86h-130Zm-246.44,0h29.22V35.86H135.69ZM30.37,35.86H.35V184.69H120V157.87H30.37Z" transform="translate(-.35 -.38)"/></svg>
+  </a>
+  <nav class="actions" aria-label="Быстрый доступ">
+    <button type="button" data-search aria-expanded="false" aria-controls="site-search">ПОИСК</button>
+    <form class="search" id="site-search" role="search" hidden>
+      <input type="search" name="search" aria-label="Поиск" placeholder="Поиск" autocomplete="on" enterkeyhint="search">
+    </form>
+    <button type="button" data-open="profile">ПРОФИЛЬ</button>
+    <button type="button" data-open="resume">РЕЗЮМЕ</button>
+  </nav>
+</header>
+<main class="project-catalog">
+  <header class="catalog-heading"><h1>INTERNATIONAL YANDEX ADS</h1></header>
+  <div class="catalog-media ads-gallery">
+    <figure><iframe src="https://kinescope.io/embed/m3Y4zWETBTfTBRwjCcDSVe?autoplay=1&amp;muted=1&amp;loop=1" title="Yandex Ads — первый экран" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></figure>
+    <figure><img src="./yandex-ads-slide-1.png" width="3224" height="1936" alt="Мобильные экраны Yandex Ads" loading="lazy" decoding="async"></figure>
+    <figure><iframe src="https://kinescope.io/embed/kR3BRyv47GfJBDCNUM2SYb?autoplay=1&amp;muted=1&amp;loop=1" title="Yandex Ads — десктопная версия" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></figure>
+    <figure><iframe src="https://kinescope.io/embed/s1KHfPd8dn9Ys6ecRSSU42?autoplay=1&amp;muted=1&amp;loop=1" title="Yandex Ads — анимация рекламных карточек" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></figure>
+    <figure><img src="./yandex-ads-slide-2.png" width="3224" height="1936" alt="Карточки с результатами рекламных кампаний" loading="lazy" decoding="async"></figure>
+    <figure><img src="./yandex-ads-slide-3.png" width="3224" height="1936" alt="Рекламные карточки с фотографиями" loading="lazy" decoding="async"></figure>
+    <figure><img src="./yandex-ads-slide-4.png" width="3224" height="1936" alt="Финальный коллаж Yandex Ads" loading="lazy" decoding="async"></figure>
+  </div>
+  <details class="project-editor" data-project-editor>
+    <summary>Редактировать текст</summary>
+    <form>
+      <label>Место блока<select name="position"></select></label>
+      <label>Заголовок <input name="heading" placeholder="Необязательно"></label>
+      <label>Текст<textarea name="body" rows="6" required></textarea></label>
+      <div class="project-editor-actions">
+        <button type="submit">Добавить блок</button>
+        <button type="button" data-export>Скачать HTML</button>
+      </div>
+    </form>
+    <ul data-drafts></ul>
+    <p role="status" data-editor-status></p>
+  </details>
+</main>
+<dialog id="profile" class="drawer account" aria-labelledby="profile-title" data-view="home">
+  <div class="account-top">
+    <div class="account-site-nav">
+      <nav class="actions" aria-label="Верхнее меню">
+        <button type="button" id="account-search">ПОИСК</button>
+        <button type="button" id="account-home">ПРОФИЛЬ</button>
+        <button type="button" data-open="resume">РЕЗЮМЕ</button>
+      </nav>
+      <button type="button" class="account-exit" aria-label="Закрыть профиль">×</button>
+    </div>
+    <header class="account-head">
+      <button class="account-back" type="button" aria-label="Назад к профилю" hidden>‹</button>
+      <h1 id="profile-title">ПРОФИЛЬ</h1>
+      <button class="close" type="button" aria-label="Закрыть">×</button>
+    </header>
+  </div>
+  <div class="account-layout">
+    <div class="account-list">
+      <nav class="account-nav" aria-label="Личный кабинет">
+        <button type="button" data-account-view="details"><span id="account-name">Личные данные</span><span aria-hidden="true">›</span></button>
+        <button type="button" data-account-view="orders">Заказы <span aria-hidden="true">›</span></button>
+        <button type="button" data-account-view="returns">Возвраты <span aria-hidden="true">›</span></button>
+        <button type="button" data-account-view="addresses">Адреса <span aria-hidden="true">›</span></button>
+      </nav>
+      <div class="account-help">
+        <a href="https://limestore.com/ru_ru/help">РУКОВОДСТВО ПО ПОКУПКЕ</a>
+        <a href="https://limestore.com/ru_ru/contacts?menu=9915">ОБРАТНАЯ СВЯЗЬ</a>
+        <a href="https://limestore.com/ru_ru/about?menu=415">КОМПАНИЯ</a>
+        <a href="https://limestore.com/ru_ru/shops?menu=416">МАГАЗИНЫ</a>
+      </div>
+      <p class="account-region">РОССИЯ</p>
+    </div>
+    <div class="account-content">
+      <section data-account-panel="details" hidden>
+        <h2 tabindex="-1">Профиль</h2>
+        <form class="account-form">
+          <label>Имя<input readonly name="firstName" autocomplete="given-name"></label>
+          <label>Фамилия<input readonly name="lastName" autocomplete="family-name"></label>
+          <label>Телефон<input readonly name="phone" type="tel" autocomplete="tel"></label>
+          <label>E-mail<input readonly name="email" type="email" autocomplete="email"></label>
+          <label>Город / населенный пункт<input readonly name="city" autocomplete="address-level2"></label>
+          <button type="button" class="account-action" id="edit-account">Редактировать</button>
+          <button type="submit" class="account-save" hidden>Сохранить</button>
+          <span role="status"></span>
+        </form>
+      </section>
+      <section data-account-panel="orders" hidden>
+        <h2 tabindex="-1">Заказы</h2>
+        <div class="account-empty"><strong>ПОКА НЕТ ПОКУПОК</strong><p>Здесь появляются ваши онлайн-заказы и покупки в магазинах LIME</p><button type="button" class="account-action" id="account-catalog">Перейти в каталог</button></div>
+      </section>
+      <section data-account-panel="returns" hidden>
+        <h2 tabindex="-1">Возвраты</h2>
+        <div class="account-empty"><strong>ВОЗВРАТОВ ПОКА НЕТ</strong><p>Выберите покупку, если хотите оформить возврат</p><button type="button" class="account-action" id="account-purchase">Выбрать покупку</button></div>
+      </section>
+      <section data-account-panel="addresses" hidden>
+        <h2 tabindex="-1">Адреса</h2>
+        <div class="account-addresses">
+          <ul class="account-address-list" aria-label="Сохранённые адреса"></ul>
+          <button type="button" class="account-action" id="add-address">Добавить адрес</button>
+          <form class="account-form" id="address-form" hidden>
+            <label>Имя<input name="firstName" required autocomplete="given-name"></label>
+            <label>Фамилия<input name="lastName" required autocomplete="family-name"></label>
+            <label>Телефон<input name="phone" type="tel" autocomplete="tel"></label>
+            <label>Адрес<input name="address" required autocomplete="street-address"></label>
+            <label>Квартира<input name="apartment" autocomplete="address-line2"></label>
+            <button type="submit" class="account-save">Сохранить</button>
+            <button type="button" id="cancel-address">Отмена</button>
+            <span role="status"></span>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+</dialog>
+<dialog id="resume" class="drawer" aria-labelledby="resume-title">
+  <h1 id="resume-title">РЕЗЮМЕ</h1>
+  <button class="close" type="button" aria-label="Закрыть">×</button>
+</dialog>
+<script>
+const official = 'https://limestore.com/ru_ru';
+function searchUrl(query) { return official + '/search/' + encodeURIComponent(query.trim()); }
+const header = document.querySelector('.site-header');
+const search = document.querySelector('.search');
+const field = search.querySelector('input');
+const searchButton = header.querySelector('[data-search]');
+const compactSearch = matchMedia('(max-width: 991px)');
+function setSearch(visible, restoreFocus = false) {
+  search.hidden = !visible;
+  searchButton.hidden = visible && !compactSearch.matches;
+  searchButton.setAttribute('aria-expanded', String(visible));
+  if (visible) field.focus();
+  else {
+    field.value = '';
+    if (restoreFocus) searchButton.focus();
+  }
+}
+function closeDrawer() { document.querySelector('dialog[open]')?.close(); }
+searchButton.onclick = () => setSearch(search.hidden);
+compactSearch.addEventListener('change', () => { if (!search.hidden) setSearch(false); });
+document.addEventListener('pointerdown', event => {
+  if (!search.hidden && !search.contains(event.target) && !searchButton.contains(event.target)) setSearch(false);
+});
+search.addEventListener('focusout', event => {
+  if (event.relatedTarget && !search.contains(event.relatedTarget) && event.relatedTarget !== searchButton) setSearch(false);
+});
+search.addEventListener('submit', event => {
+  event.preventDefault();
+  if (field.value.trim()) location.assign(searchUrl(field.value));
+});
+search.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  if (field.value) field.value = '';
+  else setSearch(false, true);
+});
+document.querySelectorAll('[data-open]').forEach(button => {
+  button.onclick = () => {
+    if (!search.hidden) setSearch(false);
+    closeDrawer();
+    document.getElementById(button.dataset.open).showModal();
+  };
+});
+document.querySelectorAll('dialog').forEach(drawer => {
+  drawer.querySelector('.close').onclick = () => drawer.close();
+  drawer.addEventListener('click', event => {
+    const bounds = drawer.getBoundingClientRect();
+    if (event.target === drawer && (event.clientX < bounds.left || event.clientX > bounds.right)) drawer.close();
+  });
+});
+const account = document.querySelector('#profile');
+const accountForm = account.querySelector('.account-form');
+const accountName = account.querySelector('#account-name');
+const accountStatus = accountForm.querySelector('[role="status"]');
+const accountKey = 'lime-home.profile';
+const editAccount = account.querySelector('#edit-account');
+const saveAccount = accountForm.querySelector('[type=submit]');
+function setAccountEditing(editing) {
+  editAccount.hidden = editing;
+  saveAccount.hidden = !editing;
+  accountForm.querySelectorAll('input').forEach(input => { input.readOnly = !editing; });
+  if (editing) accountForm.querySelector('input').focus();
+}
+editAccount.onclick = () => setAccountEditing(true);
+
+function showAccountView(view) {
+  account.dataset.view = view;
+  account.querySelector('.account-layout').scrollTop = 0;
+  const panel = account.querySelector(`[data-account-panel="${view}"]`);
+  account.querySelector('#profile-title').textContent = panel?.querySelector('h2').textContent.toUpperCase() || 'ПРОФИЛЬ';
+  account.querySelector('.account-back').hidden = view === 'home';
+  account.querySelectorAll('[data-account-view]').forEach(button => {
+    if (button.dataset.accountView === view) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  account.querySelectorAll('[data-account-panel]').forEach(panel => {
+    panel.hidden = panel.dataset.accountPanel !== view;
+    if (!panel.hidden) panel.querySelector('h2').focus();
+  });
+}
+function displayAccountName(data) {
+  accountName.textContent = [data.firstName, data.lastName].filter(Boolean).join(' ') || 'Личные данные';
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(accountKey) || '{}');
+  accountForm.querySelectorAll('input').forEach(input => { input.value = saved[input.name] || ''; });
+  displayAccountName(saved);
+} catch {}
+accountForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(accountForm));
+  try {
+    localStorage.setItem(accountKey, JSON.stringify(data));
+    displayAccountName(data);
+    setAccountEditing(false);
+    editAccount.focus();
+    accountStatus.textContent = 'Данные сохранены в этом браузере.';
+  } catch {
+    accountStatus.textContent = 'Браузер не разрешил сохранить данные.';
+  }
+});
+account.querySelectorAll('[data-account-view]').forEach(button => {
+  button.onclick = () => showAccountView(button.dataset.accountView);
+});
+account.querySelector('.account-back').onclick = () => {
+  const previous = account.dataset.view;
+  showAccountView('home');
+  account.querySelector(`[data-account-view="${previous}"]`).focus();
+};
+account.addEventListener('close', () => showAccountView('home'));
+account.querySelector('.account-site-nav').prepend(header.querySelector('.logo').cloneNode(true));
+account.querySelector('.account-exit').onclick = () => account.close();
+account.querySelector('#account-search').onclick = () => {
+  account.close();
+  setSearch(true);
+};
+account.querySelector('#account-home').onclick = () => {
+  showAccountView('home');
+  account.querySelector('.account-layout').scrollTop = 0;
+  account.querySelector('[data-account-view]').focus();
+};
+account.querySelector('#account-catalog').onclick = () => account.close();
+account.querySelector('#account-purchase').onclick = () => showAccountView('orders');
+const addressKey = 'lime-home.addresses';
+const addressForm = account.querySelector('#address-form');
+const addAddress = account.querySelector('#add-address');
+let addresses = [];
+try { addresses = JSON.parse(localStorage.getItem(addressKey) || '[]'); } catch {}
+function renderAddresses() {
+  const list = account.querySelector('.account-address-list');
+  list.replaceChildren(...addresses.map(entry => {
+    const row = document.createElement('li');
+    row.textContent = [[entry.firstName, entry.lastName].join(' '), entry.address, entry.apartment, entry.phone].filter(Boolean).join('\n');
+    return row;
+  }));
+}
+function editAddress(editing) {
+  addressForm.hidden = !editing;
+  addAddress.hidden = editing;
+  if (editing) addressForm.querySelector('input').focus();
+  else addAddress.focus();
+}
+addAddress.onclick = () => editAddress(true);
+account.querySelector('#cancel-address').onclick = () => editAddress(false);
+addressForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const next = [...addresses, Object.fromEntries(new FormData(addressForm))];
+  try {
+    localStorage.setItem(addressKey, JSON.stringify(next));
+    addresses = next;
+    renderAddresses();
+    addressForm.reset();
+    editAddress(false);
+  } catch {
+    addressForm.querySelector('[role=status]').textContent = 'Браузер не разрешил сохранить адрес.';
+  }
+});
+renderAddresses();
+</script>
+</body>
+</html>
