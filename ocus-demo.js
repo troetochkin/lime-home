@@ -27,7 +27,7 @@ let noteDraft = {};
 let albumMode = '';
 let editorReturn;
 let hintTimer;
-let highlighted;
+let highlighted = new Set();
 
 
 function save() {
@@ -533,41 +533,43 @@ function foldersOnFrame(id, [listId, addId, samples = []]) {
 }
 
 function clearHint() {
-  clearTimeout(hintTimer);
-  highlighted?.classList.remove('hint-target');
-  highlighted = null;
+  cancelAnimationFrame(hintTimer);
+  hintTimer = undefined;
+  for (const node of highlighted) node.classList.remove('hint-target');
+  highlighted.clear();
 }
 
 function resetHint() {
-  clearHint();
-  hintTimer = setTimeout(showHint, 4500);
+  if (hintTimer === undefined) hintTimer = requestAnimationFrame(showHint);
 }
 
 function showHint() {
-  if (highlighted) return;
-  clearTimeout(hintTimer);
+  cancelAnimationFrame(hintTimer);
+  hintTimer = undefined;
   if (!stage || document.hidden) return;
   const panel = screen.querySelector('.records');
   const area = (panel || screen).getBoundingClientRect();
-  const available = [...(panel || stage).querySelectorAll('button:not([disabled]), input:not([type="file"]), textarea, select')]
-    .filter(node => {
-      const bounds = node.getBoundingClientRect();
-      const x = (bounds.left + bounds.right) / 2;
-      const y = (bounds.top + bounds.bottom) / 2;
-      return bounds.width > 4 && bounds.height > 4 && x > area.left && x < area.right && y > area.top && y < area.bottom
-        && node.contains(document.elementFromPoint(x, y));
-    });
-  const field = available.find(node => node.matches('input, textarea') && !node.value);
-  const preferred = available.find(node => node.dataset.hint === 'primary');
-  const action = available.find(node => /продолжить|начать|окус|сделать.*снимок|фото профиля|закончить|сохранить/i.test(node.getAttribute('aria-label') || node.textContent));
-  highlighted = field || preferred || action || available.find(node => !/назад/i.test(node.getAttribute('aria-label') || node.textContent)) || available[0];
-  if (!highlighted) return;
-  const target = highlighted;
-  target.classList.add('hint-target');
-  hintTimer = setTimeout(() => {
-    target.classList.remove('hint-target');
-    if (highlighted === target) highlighted = null;
-  }, 2200);
+  const candidates = (panel || stage).querySelectorAll(
+    'button, input:not([type="file"]):not([type="hidden"]), textarea, select, a[href], [contenteditable="true"]'
+  );
+  const available = new Set();
+  for (const node of candidates) {
+    if (node.matches(':disabled, [aria-disabled="true"]')) continue;
+    const rect = node.getBoundingClientRect();
+    const left = Math.max(rect.left, area.left, 0);
+    const top = Math.max(rect.top, area.top, 0);
+    const right = Math.min(rect.right, area.right, window.innerWidth);
+    const bottom = Math.min(rect.bottom, area.bottom, window.innerHeight);
+    if (right <= left || bottom <= top) continue;
+    const x = (left + right) / 2;
+    const y = (top + bottom) / 2;
+    if (node.contains(document.elementFromPoint(x, y))) available.add(node);
+  }
+  for (const node of highlighted) {
+    if (!available.has(node)) node.classList.remove('hint-target');
+  }
+  for (const node of available) node.classList.add('hint-target');
+  highlighted = available;
 }
 
 function installLocalControls(id) {
@@ -717,7 +719,6 @@ document.querySelector('.restart').addEventListener('click', () => {
   noteDraft = {};
   editorReturn = undefined;
   clearTimeout(timer);
-  clearTimeout(hintTimer);
   clearHint();
   request++;
   stage = null;
@@ -726,5 +727,6 @@ document.querySelector('.restart').addEventListener('click', () => {
   screen.replaceChildren(intro);
 });
 start.addEventListener('click', () => show('6775'));
-new ResizeObserver(resize).observe(screen);
+new ResizeObserver(() => { resize(); resetHint(); }).observe(screen);
+document.addEventListener('visibilitychange', resetHint);
 if (inspectionFrame) show(active);
