@@ -1,4 +1,6 @@
 const screen = document.querySelector('#screen');
+const intro = screen.querySelector('.ocus-intro');
+const start = intro.querySelector('.ocus-start');
 const status = document.querySelector('#status');
 const storageKey = 'ocus.prototype.v1';
 const parameters = new URLSearchParams(location.search);
@@ -714,7 +716,15 @@ document.querySelector('.restart').addEventListener('click', () => {
   draft = {};
   noteDraft = {};
   editorReturn = undefined;
-  show('7031');
+  clearTimeout(timer);
+  clearTimeout(hintTimer);
+  clearHint();
+  request++;
+  stage = null;
+  currentFrame = null;
+  status.textContent = '';
+  screen.replaceChildren(intro);
 });
+start.addEventListener('click', () => show('6775'));
 new ResizeObserver(resize).observe(screen);
-show(active);
+if (inspectionFrame) show(active);
