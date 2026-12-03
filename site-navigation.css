@@ -120,7 +120,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .portfolio-footer ul { list-style: none; padding: 0; margin: 0; }
 .portfolio-footer li + li { margin-top: 5px; }
-.portfolio-footer a[href] { text-decoration: underline; text-underline-offset: 2px; }
+.portfolio-footer a[href]:not(.footer-cta) { text-decoration: underline; text-underline-offset: 2px; }
 .catalog-heading .project-tag { margin-inline-start: .6em; text-transform: none; white-space: nowrap; }
 .account-empty a.account-action { text-decoration: none; }
 .footer-cta {
