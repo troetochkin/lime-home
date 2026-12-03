@@ -147,11 +147,11 @@ account.querySelector('#add-address').disabled = true;
 account.querySelector('#address-form').remove();
 
 const projectTags = {
-  'fold.html': ['брендинг', 'типографика'],
-  'pop-up-spaces.html': ['книжныйдизайн', 'исследование'],
-  'ultima.html': ['SMM', 'артдирекшн'],
-  'yandex-ads.html': ['вебдизайн', 'SMM', 'рекламныекампании'],
-  'ocus.html': ['UI/UX', 'прототипирование'],
+  'set-garment.html': ['брендинг', 'типографика'],
+  'ephemeral-pop-up-spaces.html': ['книжныйдизайн', 'исследование'],
+  'ultima-yandex-eda.html': ['SMM', 'артдирекшн'],
+  'yandex-ads-international.html': ['вебдизайн', 'SMM', 'рекламныекампании'],
+  'ocus-app.html': ['UI/UX', 'прототипирование'],
 };
 const tags = projectTags[location.pathname.split('/').pop()];
 if (tags) {
