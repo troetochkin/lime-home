@@ -20,7 +20,7 @@
 }
 .project-catalog .catalog-text h2 { margin: 0 0 1rem; font: inherit; }
 .catalog-copy {
-  column-count: 4;
+  column-count: 2;
   min-block-size: 4.35em;
   min-block-size: 3lh;
   column-gap: clamp(16px, 3vw, 48px);
@@ -30,8 +30,8 @@
   margin: 0 0 .75em;
   font: inherit;
   white-space: pre-line;
-  orphans: 3;
-  widows: 3;
+  orphans: 1;
+  widows: 1;
 }
 .catalog-text > a { display: inline-block; margin-top: 1rem; }
 .project-editor { padding-block: 24px; font-size: 13px; }
@@ -50,5 +50,4 @@
 .project-editor-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .project-editor li { margin-block: 8px; overflow-wrap: anywhere; }
 .project-editor li button { margin-inline-start: 8px; }
-@media (max-width: 760px) { .catalog-copy { column-count: 2; } }
 @media (max-width: 440px) { .catalog-copy { column-count: 1; } }
