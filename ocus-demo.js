@@ -133,7 +133,6 @@ function control(id, label, action) {
   button.setAttribute('aria-label', label);
   button.onclick = event => {
     event.stopPropagation();
-    resetHint();
     action();
   };
   if (!button.parentNode) parent.append(button);
@@ -533,19 +532,14 @@ function foldersOnFrame(id, [listId, addId, samples = []]) {
 }
 
 function clearHint() {
-  cancelAnimationFrame(hintTimer);
+  clearTimeout(hintTimer);
   hintTimer = undefined;
   for (const node of highlighted) node.classList.remove('hint-target');
   highlighted.clear();
 }
 
-function resetHint() {
-  if (hintTimer === undefined) hintTimer = requestAnimationFrame(showHint);
-}
-
 function showHint() {
-  cancelAnimationFrame(hintTimer);
-  hintTimer = undefined;
+  clearHint();
   if (!stage || document.hidden) return;
   const panel = screen.querySelector('.records');
   const area = (panel || screen).getBoundingClientRect();
@@ -565,11 +559,11 @@ function showHint() {
     const y = (top + bottom) / 2;
     if (node.contains(document.elementFromPoint(x, y))) available.add(node);
   }
-  for (const node of highlighted) {
-    if (!available.has(node)) node.classList.remove('hint-target');
-  }
+  // Restart the animation on a repeated tap.
+  void screen.offsetWidth;
   for (const node of available) node.classList.add('hint-target');
   highlighted = available;
+  hintTimer = setTimeout(clearHint, 2400);
 }
 
 function installLocalControls(id) {
@@ -649,6 +643,7 @@ async function show(id, options = {}) {
   try {
     const frame = await loadFrame(id);
     if (number !== request) return;
+    clearHint();
     active = id;
     currentFrame = frame;
     stage = document.createElement('div');
@@ -690,7 +685,6 @@ async function show(id, options = {}) {
       timer = setTimeout(() => show(next), pause);
     }
     prepareNext(frame, id, number);
-    resetHint();
   } catch (error) {
     if (number === request) status.textContent = error.message;
   }
@@ -710,9 +704,6 @@ screen.addEventListener('click', event => {
   if (active === '791') noteDraft = {};
   show(next);
 });
-for (const name of ['pointerdown', 'keydown', 'input', 'scroll']) {
-  screen.addEventListener(name, resetHint, { passive: true, capture: true });
-}
 document.querySelector('.restart').addEventListener('click', () => {
   albumMode = '';
   draft = {};
@@ -727,6 +718,6 @@ document.querySelector('.restart').addEventListener('click', () => {
   screen.replaceChildren(intro);
 });
 start.addEventListener('click', () => show('6775'));
-new ResizeObserver(() => { resize(); resetHint(); }).observe(screen);
-document.addEventListener('visibilitychange', resetHint);
+new ResizeObserver(resize).observe(screen);
+document.addEventListener('visibilitychange', clearHint);
 if (inspectionFrame) show(active);
