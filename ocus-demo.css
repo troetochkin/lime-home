@@ -12,7 +12,7 @@ html, body {
   /* Align the phone inside the artwork with the viewport center. */
   transform-origin: 50% 47.52605%;
   translate: -50% -47.52605%;
-  width: clamp(calc(100dvh * 2752 / 1536), 100%, 220dvh);
+  width: clamp(calc(50dvh * 2752 / 1536 / .4752605), 100%, 220dvh);
   aspect-ratio: 2752 / 1536;
   background: url("ocus-device.png") center / 100% 100% no-repeat;
 }
