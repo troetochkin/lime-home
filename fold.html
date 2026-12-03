@@ -4,116 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SET GARMENT — LIMÉ</title>
+<link rel="stylesheet" href="./site-navigation.css">
+<script defer src="./site-navigation.js"></script>
 <style>
-@import url("https://a.cdn.lime-shine.com/front/b21b8a7c4b277aaea15db68c042585b60c463b5b/_nuxt/entry.DBV28vqx.css");
-:root { font: 13px Pragmatica, Arial, sans-serif; color: #080808; background: #fff; }
-* { box-sizing: border-box; }
-body { margin: 0; }
-[hidden] { display: none !important; }
-button, input { font: inherit; color: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; background: none; border: 0; padding: 0; }
-a { color: inherit; text-decoration: none; }
-.site-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 32px; padding: 10px 32px; min-height: 57px; color: white; transition: background .25s, color .25s; }
-.site-header.solid { background: white; color: black; }
-.logo { display: block; width: 100px; flex: none; }
-.logo svg { display: block; width: 100%; }
-.actions { margin-left: auto; display: flex; align-items: center; gap: 25px; font-size: 11px; }
-.search { width: 140px; margin: 0; }
-.search input { display: block; width: 100%; height: 24px; padding: 0 0 4px; outline: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; font-size: 13px; animation: show-search .2s ease both; }
-.search input::placeholder { color: #888; opacity: 1; }
-@keyframes show-search { from { opacity: 0; } }
-.drawer { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100%; max-height: none; width: min(540px,100%); max-width: none; padding: 33px 32px; border: none; color: black; background: white; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete; }
-.drawer:not([open]) { display: none; }
-.drawer[open] { transform: translateX(0); }
-.drawer::backdrop { background: transparent; transition: background .24s ease-out, display .24s allow-discrete, overlay .24s allow-discrete; }
-.drawer[open]::backdrop { background: #0008; }
-@starting-style {
-  .drawer[open] { transform: translateX(100%); }
-  .drawer[open]::backdrop { background: transparent; }
-}
-.drawer h1 { font-size: 16px; font-weight: 400; margin: 0 44px 36px 0; }
-.close { position: absolute; top: 25px; right: 27px; width: 34px; height: 34px; font-size: 26px; font-weight: 300; }
-.drawer nav { display: grid; gap: 16px; overflow: auto; text-align: left; }
-.drawer nav button { text-align: left; }
-.drawer .spacer { margin-top: 32px; }
-.drawer .outline { border: 1px solid; padding: 12px 26px; width: fit-content; }
-.account { inset: 0; width: 100%; padding: 0; }
-.account { overflow: hidden; }
-.account-top { display: contents; }
-.account-site-nav { order: 0; flex: none; display: flex; align-items: center; gap: 24px; min-height: 57px; padding: 10px 32px; background: #fff; color: #000; }
-.account-site-nav .actions { display: flex; gap: 25px; margin-left: auto; }
-.account-site-nav .account-exit { font-size: 20px; width: 24px; height: 28px; }
-.account-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.account-head h1 { margin: 0; font-size: 12px; }
-.account-head .close { display: none; }
-.account-layout { order: 2; flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 40px clamp(32px, 6.67vw, 96px); gap: 48px; }
-.account-list { max-width: 436px; }
-.account .account-nav { gap: 0; }
-.account-nav button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 60px; padding: 0 16px; border: 1px solid #ddd; border-bottom: 0; text-align: left; transition: background .1s ease-in-out; }
-.account-nav button:last-child { border-bottom: 1px solid #ddd; }
-.account-nav button:hover, .account-nav button[aria-current="true"] { background: #f4f4f4; }
-.account-help { display: grid; gap: 16px; margin: 32px 0; }
-.account .account-help a, .account-region { width: fit-content; }
-.account-content { min-width: 0; max-width: 560px; }
-.account-content h2 { font-size: 16px; font-weight: 400; margin: 0 0 24px; }
-.account-form { display: grid; gap: 18px; }
-.account-form label { display: grid; gap: 6px; }
-.account-form input { width: 100%; min-height: 42px; border: 1px solid #aaa; border-radius: 0; padding: 8px 12px; }
-.account-save { background: #000; color: #fff; min-height: 44px; margin-top: 6px; }
-.account-back { display: none; }
-.account-layout { padding-top: 40px; }
-.account-content { width: min(100%, 484px); justify-self: center; }
-.account-content h2 { min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 12px; margin: 0; text-transform: uppercase; }
-.account-form, .account-empty, .account-addresses { margin-inline: 16px; }
-.account-form { gap: 24px; }
-.account-form label { gap: 2px; min-height: 45px; font-size: 14px; color: #777; border-bottom: 1px solid #aaa; }
-.account-form input { min-height: 28px; border: 0; padding: 2px 0; color: #111; background: transparent; }
-.account-form label:focus-within { border-color: #111; }
-.account-form input:focus { outline: none; }
-.account-save, .account-action { display: grid; place-items: center; width: 100%; background: #000; color: #fff; min-height: 36px; font-size: 12px; text-transform: uppercase; margin: 0; }
-.account-empty { margin-top: 112px; text-align: center; }
-.account-empty strong { font-size: 14px; font-weight: 400; }
-.account-empty p { margin: 12px 0 32px; }
-.account-addresses { margin-top: 24px; }
-.account-address-list { padding: 0; list-style: none; margin: 0 0 24px; }
-.account-address-list li { padding: 14px 0; border-top: 1px solid #ddd; white-space: pre-line; }
-.account-addresses form { margin-inline: 0; }
-@media (max-width: 991px) {
-  .account-content > section > h2 { height: 1px; min-height: 0; overflow: hidden; position: absolute; clip-path: inset(50%); }
-  .account-empty { margin-top: 104px; }
-  [data-account-panel="details"] .account-form { margin-inline: 0; }
-}
-@keyframes account-detail { from { opacity: 0; transform: translateX(14px); } }
-.account-content > section { animation: account-detail .25s ease-out both; }
-@media (max-width: 991px) {
-  .drawer.account { padding: 0; }
-  .account-site-nav { order: 3; min-height: 52px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); gap: 12px; background: #000; color: #fff; }
-  .account-site-nav .actions { gap: 12px; }
-  .account-site-nav .account-exit { display: none; }
-  .account-head { order: 1; flex: none; position: relative; width: auto; height: 56px; overflow: visible; clip-path: none; display: grid; place-items: center; background: #fff; }
-  .account-head .close { display: block; top: 50%; right: 12px; transform: translateY(-50%); }
-  .account-layout { grid-template-columns: 1fr; padding: 8px 16px 40px; }
-  .account:not([data-view="home"]) .account-list,
-  .account[data-view="home"] .account-content { display: none; }
-  .account-back:not([hidden]) { display: block; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 28px; height: 32px; font-size: 24px; }
-}
-body:has(dialog[open]) { overflow: hidden; }
-@media (width <= 991px) {
-  .site-header { padding: 8px 16px; gap: 12px; min-height: 52px; }
-  .logo { width: 68px; }
-  .drawer { width: 100%; padding: 24px 20px; }
-  .actions { gap: 12px; font-size: 10px; }
-  .search { position: fixed; inset: auto 0 env(safe-area-inset-bottom); width: 100%; background: #000; color: #fff; }
-  .search input { height: 44px; padding: 0 20px; border: 0; border-bottom: 1px solid #333; font-size: 16px; animation: show-mobile-search .35s ease both; }
-}
-@keyframes show-mobile-search { from { opacity: 0; transform: translateY(12px); } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
-
 .site-header { color: #000; background: #fff; }
-body { background: #fff; }
 .project-catalog { padding-top: 57px; background: #fff; color: #000; }
 .catalog-heading { min-height: 108px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 24px 32px; }
 .catalog-heading h1 { margin: 0; font-size: 11px; font-weight: 400; line-height: 1.45; text-transform: uppercase; }
@@ -130,9 +24,7 @@ body { background: #fff; }
 .catalog-text h2 { font-size: 12px; font-weight: 400; text-transform: uppercase; margin: 0 0 16px; }
 .catalog-text p { margin: 0 0 14px; font-size: 12px; line-height: 1.5; }
 @media (max-width: 991px) {
-  .project-catalog { padding: 0 0 calc(52px + env(safe-area-inset-bottom)); }
-  .site-header { inset: auto 0 0; background: #000; color: #fff; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
-  .site-header .search { bottom: calc(52px + env(safe-area-inset-bottom)); }
+  .project-catalog { padding-top: 52px; }
   .catalog-heading { min-height: 97px; padding: 20px 24px; }
   .catalog-media { margin-inline: 8px; }
   .catalog-caption { padding-inline: 12px; }
@@ -146,16 +38,19 @@ body { background: #fff; }
 </head>
 <body>
 <header class="site-header">
-  <a class="logo" href="./index.html#fold-project" aria-label="LIMÉ">
-    <svg viewBox="0 0 512.3 184.31" aria-hidden="true"><path fill="currentColor" d="M330.27,77.28h.32c-.8,12-.8,16.7-.8,23.6l.16,83.81h29.54l-.64-148.83H320.16L275.52,149.21,230.89,35.86H190.76l-.65,148.83h27.78l.16-84.61a194.33,194.33,0,0,0-1-22.8h.32a106.31,106.31,0,0,0,6.42,20.55l34.52,86.37h31l34.36-84.92A131.23,131.23,0,0,0,330.27,77.28Zm52.18-66v6.26l130-10.92.16-6.26Zm-.32,173.39h130V158.52H411.35V122.88h98.09V96.39H411.35V62H512.17V35.86h-130Zm-246.44,0h29.22V35.86H135.69ZM30.37,35.86H.35V184.69H120V157.87H30.37Z" transform="translate(-.35 -.38)"/></svg>
+  <a class="logo" href="./index.html" aria-label="Троеарт">
+    <svg aria-hidden="true" viewBox="0 0 961 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M439.103 9.49487L547.103 2.49487" stroke-width="5" stroke="currentColor"/>
+<path d="M46.973 171.491V56.1128H1.73241V29.5822H122.654V56.1128H77.4139V171.491H46.973ZM139.187 171.491V29.5822H205.81C213.466 29.5822 220.478 30.3412 226.846 31.8591C233.248 33.344 238.742 35.7859 243.329 39.1847C247.949 42.5506 251.546 46.9393 254.12 52.351C256.693 57.7627 257.98 64.3624 257.98 72.15V73.3874C257.98 77.4462 257.502 81.4555 256.545 85.4153C255.588 89.3421 254.103 93.0379 252.09 96.5027C250.077 99.9345 247.487 103.053 244.319 105.858C241.184 108.63 237.389 110.873 232.935 112.589L260.505 171.491H227.49L203.632 116.797C203.005 116.797 202.411 116.797 201.85 116.797C201.322 116.797 200.761 116.797 200.167 116.797H169.628V171.491H139.187ZM169.232 94.4733H200.811C204.837 94.4733 208.417 94.0773 211.552 93.2854C214.72 92.4604 217.392 91.223 219.57 89.5731C221.748 87.9231 223.398 85.8278 224.52 83.2869C225.642 80.746 226.203 77.7597 226.203 74.3279V73.2884C226.203 69.7246 225.609 66.7548 224.421 64.3789C223.233 61.97 221.534 60.0396 219.323 58.5877C217.112 57.1358 214.39 56.1128 211.156 55.5189C207.955 54.9249 204.358 54.6279 200.365 54.6279H169.232V94.4733ZM345.591 174.808C334.371 174.808 324.356 173.059 315.546 169.561C306.735 166.03 299.278 161.047 293.173 154.613C287.101 148.178 282.465 140.44 279.264 131.398C276.096 122.324 274.512 112.243 274.512 101.155V99.918C274.512 89.3916 276.113 79.6406 279.314 70.6651C282.548 61.6565 287.184 53.869 293.222 47.3023C299.261 40.7356 306.603 35.5879 315.249 31.8591C323.927 28.0973 333.711 26.2164 344.601 26.2164C356.018 26.2164 366.149 28.0478 374.992 31.7106C383.869 35.3404 391.326 40.4057 397.365 46.9063C403.437 53.407 408.04 61.1781 411.175 70.2196C414.31 79.2281 415.877 89.1276 415.877 99.918V101.155C415.877 111.946 414.293 121.862 411.125 130.903C407.957 139.912 403.354 147.666 397.315 154.167C391.31 160.668 383.951 165.733 375.24 169.363C366.528 172.993 356.645 174.808 345.591 174.808ZM345.393 148.277C352.091 148.277 357.883 147.106 362.766 144.763C367.65 142.42 371.676 139.169 374.844 135.012C378.044 130.854 380.404 125.921 381.922 120.212C383.473 114.503 384.248 108.283 384.248 101.551V100.314C384.248 93.1534 383.423 86.6527 381.773 80.812C380.123 74.9383 377.665 69.9391 374.398 65.8143C371.164 61.6565 367.122 58.4392 362.271 56.1623C357.421 53.8855 351.794 52.747 345.393 52.747C338.925 52.747 333.233 53.8855 328.316 56.1623C323.399 58.4062 319.291 61.607 315.991 65.7648C312.724 69.8896 310.266 74.9053 308.616 80.812C306.966 86.6857 306.141 93.2689 306.141 100.561V101.799C306.141 108.663 306.983 114.949 308.666 120.657C310.349 126.366 312.84 131.266 316.14 135.358C319.473 139.45 323.581 142.634 328.465 144.911C333.381 147.155 339.024 148.277 345.393 148.277ZM438.943 171.491V29.5822H546.649V56.1128H469.235V87.9396H535.463V110.411H469.235V144.961H548.282V171.491H438.943ZM558.083 171.491L606.838 29.5822H647.079L696.082 171.491H664.552L653.316 137.635H599.512L588.375 171.491H558.083ZM606.788 113.134H646.04L620.202 32.7501H632.576L606.788 113.134ZM711.97 171.491V29.5822H778.594C786.249 29.5822 793.261 30.3412 799.63 31.8591C806.032 33.344 811.526 35.7859 816.113 39.1847C820.732 42.5506 824.329 46.9393 826.903 52.351C829.477 57.7627 830.764 64.3624 830.764 72.15V73.3874C830.764 77.4462 830.285 81.4555 829.328 85.4153C828.372 89.3421 826.887 93.0379 824.874 96.5027C822.861 99.9345 820.27 103.053 817.103 105.858C813.968 108.63 810.173 110.873 805.718 112.589L833.288 171.491H800.273L776.416 116.797C775.789 116.797 775.195 116.797 774.634 116.797C774.106 116.797 773.545 116.797 772.951 116.797H742.411V171.491H711.97ZM742.015 94.4733H773.594C777.62 94.4733 781.201 94.0773 784.335 93.2854C787.503 92.4604 790.176 91.223 792.354 89.5731C794.532 87.9231 796.182 85.8278 797.304 83.2869C798.426 80.746 798.987 77.7597 798.987 74.3279V73.2884C798.987 69.7246 798.393 66.7548 797.205 64.3789C796.017 61.97 794.317 60.0396 792.106 58.5877C789.896 57.1358 787.173 56.1128 783.939 55.5189C780.739 54.9249 777.142 54.6279 773.149 54.6279H742.015V94.4733ZM883.479 171.491V56.1128H838.238V29.5822H959.16V56.1128H913.919V171.491H883.479Z" fill="currentColor"/>
+</svg>
   </a>
   <nav class="actions" aria-label="Быстрый доступ">
     <button type="button" data-search aria-expanded="false" aria-controls="site-search">ПОИСК</button>
     <form class="search" id="site-search" role="search" hidden>
-      <input type="search" name="search" aria-label="Поиск" placeholder="Поиск" autocomplete="on" enterkeyhint="search">
+      <input type="text" aria-label="Коммуникационный дизайнер Ермилин Артем" placeholder="Поиск" readonly>
     </form>
     <button type="button" data-open="profile">ПРОФИЛЬ</button>
-    <button type="button" data-open="resume">РЕЗЮМЕ</button>
+    <a href="./resume.pdf" download="Ермилин Артём Владимирович.pdf">РЕЗЮМЕ</a>
   </nav>
 </header>
 <main class="project-catalog">
@@ -188,13 +83,39 @@ body { background: #fff; }
     <p role="status" data-editor-status></p>
   </details>
 </main>
+<footer class="portfolio-footer">
+  <section class="footer-invitation">
+    <h2>Приглашение на вакансию дизайнера</h2>
+    <a class="footer-cta" href="https://t.me/troetochkin">Написать в ТГ</a>
+  </section>
+  <section>
+    <h2>Помощь</h2>
+    <ul><li>Айдентика</li><li>Полиграфия</li><li>Веб</li><li>Креативы</li></ul>
+  </section>
+  <section>
+    <h2>Контакты</h2>
+    <ul>
+      <li><a href="https://t.me/troetochkin">Телеграм</a></li>
+      <li><a href="https://www.instagram.com/troetochkin/?hl=ru">Инстаграм</a></li>
+      <li><a href="mailto:troe.art@inbox.ru">Почта</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Компания</h2>
+    <ul>
+      <li><a href="./index.html#projects">Проекты</a></li>
+      <li><a href="./resume.pdf" download="Ермилин Артём Владимирович.pdf">Резюме</a></li>
+    </ul>
+  </section>
+  <p class="footer-city">Москва</p>
+</footer>
 <dialog id="profile" class="drawer account" aria-labelledby="profile-title" data-view="home">
   <div class="account-top">
     <div class="account-site-nav">
       <nav class="actions" aria-label="Верхнее меню">
         <button type="button" id="account-search">ПОИСК</button>
         <button type="button" id="account-home">ПРОФИЛЬ</button>
-        <button type="button" data-open="resume">РЕЗЮМЕ</button>
+        <a href="./resume.pdf" download="Ермилин Артём Владимирович.pdf">РЕЗЮМЕ</a>
       </nav>
       <button type="button" class="account-exit" aria-label="Закрыть профиль">×</button>
     </div>
@@ -209,16 +130,8 @@ body { background: #fff; }
       <nav class="account-nav" aria-label="Личный кабинет">
         <button type="button" data-account-view="details"><span id="account-name">Личные данные</span><span aria-hidden="true">›</span></button>
         <button type="button" data-account-view="orders">Заказы <span aria-hidden="true">›</span></button>
-        <button type="button" data-account-view="returns">Возвраты <span aria-hidden="true">›</span></button>
         <button type="button" data-account-view="addresses">Адреса <span aria-hidden="true">›</span></button>
       </nav>
-      <div class="account-help">
-        <a href="https://limestore.com/ru_ru/help">РУКОВОДСТВО ПО ПОКУПКЕ</a>
-        <a href="https://limestore.com/ru_ru/contacts?menu=9915">ОБРАТНАЯ СВЯЗЬ</a>
-        <a href="https://limestore.com/ru_ru/about?menu=415">КОМПАНИЯ</a>
-        <a href="https://limestore.com/ru_ru/shops?menu=416">МАГАЗИНЫ</a>
-      </div>
-      <p class="account-region">РОССИЯ</p>
     </div>
     <div class="account-content">
       <section data-account-panel="details" hidden>
@@ -237,10 +150,6 @@ body { background: #fff; }
       <section data-account-panel="orders" hidden>
         <h2 tabindex="-1">Заказы</h2>
         <div class="account-empty"><strong>ПОКА НЕТ ПОКУПОК</strong><p>Здесь появляются ваши онлайн-заказы и покупки в магазинах LIME</p><button type="button" class="account-action" id="account-catalog">Перейти в каталог</button></div>
-      </section>
-      <section data-account-panel="returns" hidden>
-        <h2 tabindex="-1">Возвраты</h2>
-        <div class="account-empty"><strong>ВОЗВРАТОВ ПОКА НЕТ</strong><p>Выберите покупку, если хотите оформить возврат</p><button type="button" class="account-action" id="account-purchase">Выбрать покупку</button></div>
       </section>
       <section data-account-panel="addresses" hidden>
         <h2 tabindex="-1">Адреса</h2>
@@ -262,169 +171,5 @@ body { background: #fff; }
     </div>
   </div>
 </dialog>
-<dialog id="resume" class="drawer" aria-labelledby="resume-title">
-  <h1 id="resume-title">РЕЗЮМЕ</h1>
-  <button class="close" type="button" aria-label="Закрыть">×</button>
-</dialog>
-<script>
-const official = 'https://limestore.com/ru_ru';
-function searchUrl(query) { return official + '/search/' + encodeURIComponent(query.trim()); }
-const header = document.querySelector('.site-header');
-const search = document.querySelector('.search');
-const field = search.querySelector('input');
-const searchButton = header.querySelector('[data-search]');
-const compactSearch = matchMedia('(max-width: 991px)');
-function setSearch(visible, restoreFocus = false) {
-  search.hidden = !visible;
-  searchButton.hidden = visible && !compactSearch.matches;
-  searchButton.setAttribute('aria-expanded', String(visible));
-  if (visible) field.focus();
-  else {
-    field.value = '';
-    if (restoreFocus) searchButton.focus();
-  }
-}
-function closeDrawer() { document.querySelector('dialog[open]')?.close(); }
-searchButton.onclick = () => setSearch(search.hidden);
-compactSearch.addEventListener('change', () => { if (!search.hidden) setSearch(false); });
-document.addEventListener('pointerdown', event => {
-  if (!search.hidden && !search.contains(event.target) && !searchButton.contains(event.target)) setSearch(false);
-});
-search.addEventListener('focusout', event => {
-  if (event.relatedTarget && !search.contains(event.relatedTarget) && event.relatedTarget !== searchButton) setSearch(false);
-});
-search.addEventListener('submit', event => {
-  event.preventDefault();
-  if (field.value.trim()) location.assign(searchUrl(field.value));
-});
-search.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  event.preventDefault();
-  if (field.value) field.value = '';
-  else setSearch(false, true);
-});
-document.querySelectorAll('[data-open]').forEach(button => {
-  button.onclick = () => {
-    if (!search.hidden) setSearch(false);
-    closeDrawer();
-    document.getElementById(button.dataset.open).showModal();
-  };
-});
-document.querySelectorAll('dialog').forEach(drawer => {
-  drawer.querySelector('.close').onclick = () => drawer.close();
-  drawer.addEventListener('click', event => {
-    const bounds = drawer.getBoundingClientRect();
-    if (event.target === drawer && (event.clientX < bounds.left || event.clientX > bounds.right)) drawer.close();
-  });
-});
-const account = document.querySelector('#profile');
-const accountForm = account.querySelector('.account-form');
-const accountName = account.querySelector('#account-name');
-const accountStatus = accountForm.querySelector('[role="status"]');
-const accountKey = 'lime-home.profile';
-const editAccount = account.querySelector('#edit-account');
-const saveAccount = accountForm.querySelector('[type=submit]');
-function setAccountEditing(editing) {
-  editAccount.hidden = editing;
-  saveAccount.hidden = !editing;
-  accountForm.querySelectorAll('input').forEach(input => { input.readOnly = !editing; });
-  if (editing) accountForm.querySelector('input').focus();
-}
-editAccount.onclick = () => setAccountEditing(true);
-
-function showAccountView(view) {
-  account.dataset.view = view;
-  account.querySelector('.account-layout').scrollTop = 0;
-  const panel = account.querySelector(`[data-account-panel="${view}"]`);
-  account.querySelector('#profile-title').textContent = panel?.querySelector('h2').textContent.toUpperCase() || 'ПРОФИЛЬ';
-  account.querySelector('.account-back').hidden = view === 'home';
-  account.querySelectorAll('[data-account-view]').forEach(button => {
-    if (button.dataset.accountView === view) button.setAttribute('aria-current', 'true');
-    else button.removeAttribute('aria-current');
-  });
-  account.querySelectorAll('[data-account-panel]').forEach(panel => {
-    panel.hidden = panel.dataset.accountPanel !== view;
-    if (!panel.hidden) panel.querySelector('h2').focus();
-  });
-}
-function displayAccountName(data) {
-  accountName.textContent = [data.firstName, data.lastName].filter(Boolean).join(' ') || 'Личные данные';
-}
-try {
-  const saved = JSON.parse(localStorage.getItem(accountKey) || '{}');
-  accountForm.querySelectorAll('input').forEach(input => { input.value = saved[input.name] || ''; });
-  displayAccountName(saved);
-} catch {}
-accountForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = Object.fromEntries(new FormData(accountForm));
-  try {
-    localStorage.setItem(accountKey, JSON.stringify(data));
-    displayAccountName(data);
-    setAccountEditing(false);
-    editAccount.focus();
-    accountStatus.textContent = 'Данные сохранены в этом браузере.';
-  } catch {
-    accountStatus.textContent = 'Браузер не разрешил сохранить данные.';
-  }
-});
-account.querySelectorAll('[data-account-view]').forEach(button => {
-  button.onclick = () => showAccountView(button.dataset.accountView);
-});
-account.querySelector('.account-back').onclick = () => {
-  const previous = account.dataset.view;
-  showAccountView('home');
-  account.querySelector(`[data-account-view="${previous}"]`).focus();
-};
-account.addEventListener('close', () => showAccountView('home'));
-account.querySelector('.account-site-nav').prepend(header.querySelector('.logo').cloneNode(true));
-account.querySelector('.account-exit').onclick = () => account.close();
-account.querySelector('#account-search').onclick = () => {
-  account.close();
-  setSearch(true);
-};
-account.querySelector('#account-home').onclick = () => {
-  showAccountView('home');
-  account.querySelector('.account-layout').scrollTop = 0;
-  account.querySelector('[data-account-view]').focus();
-};
-account.querySelector('#account-catalog').onclick = () => account.close();
-account.querySelector('#account-purchase').onclick = () => showAccountView('orders');
-const addressKey = 'lime-home.addresses';
-const addressForm = account.querySelector('#address-form');
-const addAddress = account.querySelector('#add-address');
-let addresses = [];
-try { addresses = JSON.parse(localStorage.getItem(addressKey) || '[]'); } catch {}
-function renderAddresses() {
-  const list = account.querySelector('.account-address-list');
-  list.replaceChildren(...addresses.map(entry => {
-    const row = document.createElement('li');
-    row.textContent = [[entry.firstName, entry.lastName].join(' '), entry.address, entry.apartment, entry.phone].filter(Boolean).join('\n');
-    return row;
-  }));
-}
-function editAddress(editing) {
-  addressForm.hidden = !editing;
-  addAddress.hidden = editing;
-  if (editing) addressForm.querySelector('input').focus();
-  else addAddress.focus();
-}
-addAddress.onclick = () => editAddress(true);
-account.querySelector('#cancel-address').onclick = () => editAddress(false);
-addressForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const next = [...addresses, Object.fromEntries(new FormData(addressForm))];
-  try {
-    localStorage.setItem(addressKey, JSON.stringify(next));
-    addresses = next;
-    renderAddresses();
-    addressForm.reset();
-    editAddress(false);
-  } catch {
-    addressForm.querySelector('[role=status]').textContent = 'Браузер не разрешил сохранить адрес.';
-  }
-});
-renderAddresses();
-</script>
 </body>
 </html>
