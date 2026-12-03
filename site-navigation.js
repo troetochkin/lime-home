@@ -121,17 +121,25 @@ account.querySelector('#account-home').onclick = () => {
   showAccountView('home');
   account.querySelector('[data-account-view]').focus();
 };
-const order = account.querySelector('.account-empty');
-order.querySelector('strong').textContent = 'Оффер для дизайнера';
-order.querySelector('p').textContent = 'Есть вакансия или проект? Напишите мне, чтобы обсудить детали.';
-const offerContact = document.querySelector('.footer-cta').cloneNode(true);
-offerContact.className = 'account-action';
-order.querySelector('#account-catalog').replaceWith(offerContact);
+const officeLocation = 'офис на м. Краснопресненская или м. Улица 1905 года';
+const order = document.createElement('article');
+order.className = 'account-order';
+order.innerHTML = `
+  <header>
+    <strong>№ 00000001</strong>
+    <time datetime="2026-12-03">от 3 декабря</time>
+  </header>
+  <h3>Оформлен оффер</h3>
+  <p class="account-order-address">Адрес доставки: </p>
+  <p class="account-order-total">1 дизайнер | бесценно</p>
+`;
+order.querySelector('.account-order-address').append(officeLocation);
+account.querySelector('.account-empty').replaceWith(order);
 
 const officeAddress = document.createElement('li');
 officeAddress.textContent = [
   'Артем Ермилин',
-  'офис на м. Краснопресненская или м. Улица 1905 года',
+  officeLocation,
   '89998096262',
 ].join('\n');
 account.querySelector('.account-address-list').replaceChildren(officeAddress);
