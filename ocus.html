@@ -33,11 +33,7 @@
 .ocus-slide { margin: 0; }
 .ocus-slide + .ocus-slide { border-top: 1.52vw solid #fff; }
 .ocus-slide img { display: block; width: 100%; height: auto; }
-.ocus-monitor { position: relative; }
-.ocus-monitor iframe {
-  position: absolute; left: 24.43%; top: 3.75%; width: 72.72%; height: 68.25%;
-  border: 0; background: #f9f9ff;
-}
+.ocus-slide .landing-player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .ocus-slide > iframe:not(.landing-player) { display: block; width: 100%; height: calc(100svh - 57px); min-height: 360px; border: 0; background: #fff; }
 @media (max-width: 991px) {
   .ocus-slide > iframe:not(.landing-player) { height: calc(100svh - 52px - env(safe-area-inset-bottom)); }
@@ -74,8 +70,7 @@
   <figure class="ocus-slide">
     <img src="./ocus-scenario-2.png" width="3224" height="2752" alt="Сценарии создания фотозаметок в OCUS" loading="lazy" decoding="async">
   </figure>
-  <figure class="ocus-slide ocus-monitor">
-    <img src="./ocus-monitor.webp" width="3226" height="1814" alt="" loading="lazy" decoding="async">
+  <figure class="ocus-slide">
     <iframe class="landing-player" src="https://kinescope.io/embed/csbGmE1PEfz6f1gwLLFh1e?autoplay=1&amp;muted=1&amp;loop=1&amp;playsinline=1" title="Лендинг OCUS" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
   </figure>
   <figure class="ocus-slide">
