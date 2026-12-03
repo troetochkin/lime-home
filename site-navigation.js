@@ -121,7 +121,13 @@ account.querySelector('#account-home').onclick = () => {
   showAccountView('home');
   account.querySelector('[data-account-view]').focus();
 };
-account.querySelector('#account-catalog').onclick = () => account.close();
+const order = account.querySelector('.account-empty');
+order.querySelector('strong').textContent = 'Оффер для дизайнера';
+order.querySelector('p').textContent = 'Есть вакансия или проект? Напишите мне, чтобы обсудить детали.';
+const offerContact = document.querySelector('.footer-cta').cloneNode(true);
+offerContact.className = 'account-action';
+order.querySelector('#account-catalog').replaceWith(offerContact);
+
 const addressKey = 'lime-home.addresses';
 const addressForm = account.querySelector('#address-form');
 const addAddress = account.querySelector('#add-address');
@@ -138,3 +144,21 @@ function renderAddresses() {
 addAddress.disabled = true;
 addressForm.addEventListener('submit', event => event.preventDefault());
 renderAddresses();
+
+const projectTags = {
+  'fold.html': ['брендинг', 'типографика'],
+  'pop-up-spaces.html': ['книжныйдизайн', 'исследование'],
+  'ultima.html': ['SMM', 'артдирекшн'],
+  'yandex-ads.html': ['вебдизайн', 'SMM', 'рекламныекампании'],
+  'ocus.html': ['UI/UX', 'прототипирование'],
+};
+const tags = projectTags[location.pathname.split('/').pop()];
+if (tags) {
+  const title = document.querySelector('.catalog-heading h1');
+  for (const tag of tags) {
+    const label = document.createElement('span');
+    label.className = 'project-tag';
+    label.textContent = '#' + tag;
+    title.append(' ', label);
+  }
+}
