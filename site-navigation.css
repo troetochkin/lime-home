@@ -63,16 +63,12 @@ a { color: inherit; text-decoration: none; }
 .account-form label:focus-within { border-color: #111; }
 .account-form input:focus { outline: none; }
 .account-save, .account-action { display: grid; place-items: center; width: 100%; background: #000; color: #fff; min-height: 36px; font-size: 12px; text-transform: uppercase; margin: 0; }
-.account-empty { margin-top: 112px; text-align: center; }
-.account-empty strong { font-size: 14px; font-weight: 400; }
-.account-empty p { margin: 12px 0 32px; }
 .account-addresses { margin-top: 24px; }
 .account-address-list { padding: 0; list-style: none; margin: 0 0 24px; }
 .account-address-list li { padding: 14px 0; border-top: 1px solid #ddd; white-space: pre-line; }
 .account-addresses form { margin-inline: 0; }
 @media (max-width: 991px) {
   .account-content > section > h2 { height: 1px; min-height: 0; overflow: hidden; position: absolute; clip-path: inset(50%); }
-  .account-empty { margin-top: 104px; }
   [data-account-panel="details"] .account-form { margin-inline: 0; }
 }
 @keyframes account-detail { from { opacity: 0; transform: translateX(14px); } }
@@ -122,7 +118,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .portfolio-footer li + li { margin-top: 5px; }
 .portfolio-footer a[href]:not(.footer-cta) { text-decoration: underline; text-underline-offset: 2px; }
 .catalog-heading .project-tag { margin-inline-start: .6em; text-transform: none; white-space: nowrap; }
-.account-empty a.account-action { text-decoration: none; }
 .footer-cta {
   display: inline-block;
   padding: 10px 24px;
@@ -135,3 +130,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .footer-invitation { grid-column: 1 / -1; }
   .footer-city { align-self: end; margin: 0; }
 }
+.account-order { margin: 24px 16px 0; padding-block: 14px; border-top: 1px solid #ddd; }
+.account-order header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.account-order h3 { margin: 18px 0 4px; font-size: 14px; font-weight: 500; }
+.account-order-address, .account-order-total { color: #595959; }
+.account-order-address { margin: 0; }
+.account-order-total { margin: 16px 0 0; }
