@@ -63,18 +63,24 @@ document.querySelectorAll('dialog').forEach(drawer => {
 });
 const account = document.querySelector('#profile');
 const accountForm = account.querySelector('.account-form');
-const accountName = account.querySelector('#account-name');
-const accountStatus = accountForm.querySelector('[role="status"]');
-const accountKey = 'lime-home.profile';
-const editAccount = account.querySelector('#edit-account');
-const saveAccount = accountForm.querySelector('[type=submit]');
-function setAccountEditing(editing) {
-  editAccount.hidden = editing;
-  saveAccount.hidden = !editing;
-  accountForm.querySelectorAll('input').forEach(input => { input.readOnly = !editing; });
-  if (editing) accountForm.querySelector('input').focus();
+const profile = {
+  firstName: 'Артём',
+  lastName: 'Ермилин',
+  phone: '8 999 809-62-62',
+  email: 'troe.art@inbox.ru',
+  position: 'Коммуникационный дизайнер',
+};
+const position = accountForm.elements.namedItem('city');
+position.closest('label').firstChild.textContent = 'Должность';
+position.name = 'position';
+position.autocomplete = 'organization-title';
+for (const [name, value] of Object.entries(profile)) {
+  const input = accountForm.elements.namedItem(name);
+  input.value = value;
+  input.readOnly = true;
 }
-editAccount.onclick = () => setAccountEditing(true);
+account.querySelector('#edit-account').disabled = true;
+accountForm.addEventListener('submit', event => event.preventDefault());
 
 function showAccountView(view) {
   account.dataset.view = view;
@@ -91,27 +97,6 @@ function showAccountView(view) {
     if (!panel.hidden) panel.querySelector('h2').focus();
   });
 }
-function displayAccountName(data) {
-  accountName.textContent = [data.firstName, data.lastName].filter(Boolean).join(' ') || 'Личные данные';
-}
-try {
-  const saved = JSON.parse(localStorage.getItem(accountKey) || '{}');
-  accountForm.querySelectorAll('input').forEach(input => { input.value = saved[input.name] || ''; });
-  displayAccountName(saved);
-} catch {}
-accountForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const data = Object.fromEntries(new FormData(accountForm));
-  try {
-    localStorage.setItem(accountKey, JSON.stringify(data));
-    displayAccountName(data);
-    setAccountEditing(false);
-    editAccount.focus();
-    accountStatus.textContent = 'Данные сохранены в этом браузере.';
-  } catch {
-    accountStatus.textContent = 'Браузер не разрешил сохранить данные.';
-  }
-});
 account.querySelectorAll('[data-account-view]').forEach(button => {
   button.onclick = () => showAccountView(button.dataset.accountView);
 });
@@ -122,14 +107,18 @@ account.querySelector('.account-back').onclick = () => {
 };
 account.addEventListener('close', () => showAccountView('home'));
 account.querySelector('.account-site-nav').prepend(header.querySelector('.logo').cloneNode(true));
-account.querySelector('.account-exit').onclick = () => account.close();
+account.querySelector('.account-exit').remove();
+account.querySelector('.account-head .close').remove();
 account.querySelector('#account-search').onclick = () => {
   account.close();
   setSearch(true);
 };
 account.querySelector('#account-home').onclick = () => {
+  if (account.dataset.view === 'home') {
+    account.close();
+    return;
+  }
   showAccountView('home');
-  account.querySelector('.account-layout').scrollTop = 0;
   account.querySelector('[data-account-view]').focus();
 };
 account.querySelector('#account-catalog').onclick = () => account.close();
@@ -146,25 +135,6 @@ function renderAddresses() {
     return row;
   }));
 }
-function editAddress(editing) {
-  addressForm.hidden = !editing;
-  addAddress.hidden = editing;
-  if (editing) addressForm.querySelector('input').focus();
-  else addAddress.focus();
-}
-addAddress.onclick = () => editAddress(true);
-account.querySelector('#cancel-address').onclick = () => editAddress(false);
-addressForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const next = [...addresses, Object.fromEntries(new FormData(addressForm))];
-  try {
-    localStorage.setItem(addressKey, JSON.stringify(next));
-    addresses = next;
-    renderAddresses();
-    addressForm.reset();
-    editAddress(false);
-  } catch {
-    addressForm.querySelector('[role=status]').textContent = 'Браузер не разрешил сохранить адрес.';
-  }
-});
+addAddress.disabled = true;
+addressForm.addEventListener('submit', event => event.preventDefault());
 renderAddresses();
