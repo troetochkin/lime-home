@@ -34,13 +34,13 @@
 .ocus-slide + .ocus-slide { border-top: 1.52vw solid #fff; }
 .ocus-slide img { display: block; width: 100%; height: auto; }
 .ocus-monitor { position: relative; }
-.ocus-monitor video {
+.ocus-monitor iframe {
   position: absolute; left: 24.43%; top: 3.75%; width: 72.72%; height: 68.25%;
-  object-fit: contain; background: #f9f9ff;
+  border: 0; background: #f9f9ff;
 }
-.ocus-slide iframe { display: block; width: 100%; height: calc(100svh - 57px); min-height: 360px; border: 0; background: #fff; }
+.ocus-slide > iframe:not(.landing-player) { display: block; width: 100%; height: calc(100svh - 57px); min-height: 360px; border: 0; background: #fff; }
 @media (max-width: 991px) {
-  .ocus-slide iframe { height: calc(100svh - 52px - env(safe-area-inset-bottom)); }
+  .ocus-slide > iframe:not(.landing-player) { height: calc(100svh - 52px - env(safe-area-inset-bottom)); }
 }
 </style>
 <link rel="stylesheet" href="./project-text.css?v=three-lines">
@@ -76,7 +76,7 @@
   </figure>
   <figure class="ocus-slide ocus-monitor">
     <img src="./ocus-monitor.webp" width="3226" height="1814" alt="" loading="lazy" decoding="async">
-    <video src="./ocus-landing.mp4" aria-label="Лендинг OCUS" autoplay muted loop playsinline controls preload="metadata"></video>
+    <iframe class="landing-player" src="https://kinescope.io/embed/csbGmE1PEfz6f1gwLLFh1e?autoplay=1&amp;muted=1&amp;loop=1&amp;playsinline=1" title="Лендинг OCUS" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
   </figure>
   <figure class="ocus-slide">
     <img src="./ocus-scenario-3.png" width="3224" height="1406" alt="Архив, медиатека и текстотека OCUS" loading="lazy" decoding="async">
