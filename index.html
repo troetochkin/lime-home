@@ -51,8 +51,8 @@ a { color: inherit; text-decoration: none; }
 @media (width > 600px) {
   #ocus-project {
     margin-inline-start: -8px;
-    /* Blend the composited video edge over the book preview. */
-    mask-image: linear-gradient(to right, transparent, #000 8px);
+    /* Trim the video edge with a hard cut, 1px inside the book tile. */
+    clip-path: inset(0 0 0 7px);
   }
 }
 #ocus-project video {
