@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OCUS — LIMÉ</title>
-<link rel="stylesheet" href="./site-navigation.css">
-<script defer src="./site-navigation.js"></script>
+<link rel="stylesheet" href="./site-navigation.css?v=offer-order">
+<script defer src="./site-navigation.js?v=offer-order"></script>
 <style>
 .site-header { color: #000; background: #fff; }
 .project-catalog { padding-top: 57px; background: #fff; color: #000; }
@@ -35,6 +35,7 @@
 .ocus-slide img { display: block; width: 100%; height: auto; }
 .ocus-slide .landing-player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .ocus-slide .prototype-player { display: block; width: 100%; aspect-ratio: 640 / 331; border: 0; }
+.ocus-slide .prototype-player:not(:fullscreen) { clip-path: inset(0 0 3px); }
 </style>
 <link rel="stylesheet" href="./project-text.css?v=three-lines">
 </head>
