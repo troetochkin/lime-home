@@ -559,9 +559,11 @@ function showHint() {
     const y = (top + bottom) / 2;
     if (node.contains(document.elementFromPoint(x, y))) available.add(node);
   }
+  // Let a new tap restart the highlight even if it is still visible.
+  void screen.offsetWidth;
   for (const node of available) node.classList.add('hint-target');
   highlighted = available;
-  hintTimer = setTimeout(clearHint, 2400);
+  hintTimer = setTimeout(clearHint, 650);
 }
 
 function installLocalControls(id) {
