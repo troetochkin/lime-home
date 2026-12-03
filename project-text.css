@@ -20,18 +20,15 @@
 }
 .project-catalog .catalog-text h2 { margin: 0 0 1rem; font: inherit; }
 .catalog-copy {
-  column-count: 2;
-  min-block-size: 4.35em;
-  min-block-size: 3lh;
-  column-gap: clamp(16px, 3vw, 48px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75em clamp(16px, 3vw, 48px);
   overflow-wrap: anywhere;
 }
 .project-catalog .catalog-copy p {
-  margin: 0 0 .75em;
+  margin: 0;
   font: inherit;
   white-space: pre-line;
-  orphans: 1;
-  widows: 1;
 }
 .catalog-text > a { display: inline-block; margin-top: 1rem; }
 .project-editor { padding-block: 24px; font-size: 13px; }
@@ -50,4 +47,5 @@
 .project-editor-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .project-editor li { margin-block: 8px; overflow-wrap: anywhere; }
 .project-editor li button { margin-inline-start: 8px; }
-@media (max-width: 440px) { .catalog-copy { column-count: 1; } }
+@media (max-width: 760px) { .catalog-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) { .catalog-copy { grid-template-columns: minmax(0, 1fr); } }
