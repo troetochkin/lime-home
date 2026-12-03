@@ -128,22 +128,15 @@ const offerContact = document.querySelector('.footer-cta').cloneNode(true);
 offerContact.className = 'account-action';
 order.querySelector('#account-catalog').replaceWith(offerContact);
 
-const addressKey = 'lime-home.addresses';
-const addressForm = account.querySelector('#address-form');
-const addAddress = account.querySelector('#add-address');
-let addresses = [];
-try { addresses = JSON.parse(localStorage.getItem(addressKey) || '[]'); } catch {}
-function renderAddresses() {
-  const list = account.querySelector('.account-address-list');
-  list.replaceChildren(...addresses.map(entry => {
-    const row = document.createElement('li');
-    row.textContent = [[entry.firstName, entry.lastName].join(' '), entry.address, entry.apartment, entry.phone].filter(Boolean).join('\n');
-    return row;
-  }));
-}
-addAddress.disabled = true;
-addressForm.addEventListener('submit', event => event.preventDefault());
-renderAddresses();
+const officeAddress = document.createElement('li');
+officeAddress.textContent = [
+  'Артем Ермилин',
+  'офис на м. Краснопресненская или м. Улица 1905 года',
+  '89998096262',
+].join('\n');
+account.querySelector('.account-address-list').replaceChildren(officeAddress);
+account.querySelector('#add-address').disabled = true;
+account.querySelector('#address-form').remove();
 
 const projectTags = {
   'fold.html': ['брендинг', 'типографика'],
