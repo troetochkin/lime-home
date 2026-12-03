@@ -342,7 +342,7 @@ html, body {
   cursor: pointer;
   box-shadow: 0 0 0 1px #7486ad24;
 }
-.ocus-start { animation: ocus-start-pulse 500ms ease-in-out 2; }
+.ocus-start { animation: ocus-start-pulse 1.8s ease-in-out infinite; }
 .ocus-start.hint-target {
   animation: ocus-hint-pulse 650ms ease-out;
   box-shadow: 0 0 0 2px #7486ad99;
