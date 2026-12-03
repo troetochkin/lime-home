@@ -31,13 +31,13 @@
   border: 0;
 }
 #yandex-ads-project .project-preview { --video-ratio: calc(16 / 9); }
-#pop-up-project img,
-#ocus-project video {
+#pop-up-project img {
   inset: -4px;
   width: calc(100% + 8px);
   height: calc(100% + 8px);
   opacity: 1;
 }
+#ocus-project .project-preview { --video-ratio: calc(640 / 331); opacity: 1; }
 #pop-up-project::before,
 #ocus-project::before {
   content: "";
@@ -108,7 +108,9 @@ a.project-tile:focus-visible span { text-decoration-color: currentColor; }
     <span>ЭФЕМЕРНЫЕ ПОП-АП ПРОСТРАНСТВА ФРАНЦУЗСКИХ ФЭШН-БРЕНДОВ</span>
   </a>
   <a class="project-tile" id="ocus-project" href="./ocus.html">
-    <video src="ocus-preview.webm" poster="ocus-thumb.png" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="project-preview" aria-hidden="true">
+      <iframe src="https://kinescope.io/embed/fBD9YD8razEmdmKMUQqCQz?background=1&amp;playsinline=1" title="Превью OCUS" allow="autoplay; encrypted-media" tabindex="-1" loading="lazy"></iframe>
+    </div>
     <span>OCUS</span>
   </a>
 </main>
