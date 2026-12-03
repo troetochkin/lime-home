@@ -17,6 +17,9 @@ try {
   // A fresh session can start without browser storage.
 }
 
+const removedDemoFolders = new Set(['тварь', 'какашка', 'яблочко']);
+data.folders = data.folders.filter(name => !removedDemoFolders.has(name.trim().toLowerCase()));
+
 let active = inspectionFrame || '7031';
 let currentFrame;
 let request = 0;
@@ -433,33 +436,6 @@ function records(mode, selected) {
   resetHint();
 }
 
-function insertTextNotes(id) {
-  const notes = data.notes.filter(note => !note.photo);
-  if (!notes.length) return;
-  const embedded = { '13350': 13546, '13707': 7920, '13607': 13693 }[id];
-  const parent = embedded ? layer(embedded) : stage.querySelector('.frame-viewport > .layer');
-  if (!parent) return;
-  const offset = embedded ? 0 : 202;
-  const stride = 85.5;
-  const shift = notes.length * stride;
-  for (const child of parent.children) {
-    if (child.classList.contains('layer') && !child.hasAttribute('data-fixed') && parseFloat(child.style.top) >= offset - 2) {
-      child.style.top = parseFloat(child.style.top) + shift + 'px';
-    }
-  }
-  if (!embedded) parent.style.height = parseFloat(parent.style.height) + shift + 'px';
-  const formatter = new Intl.DateTimeFormat('ru-RU');
-  notes.forEach((note, index) => {
-    const item = element('article', '', 'saved-note');
-    item.style.top = offset + index * stride + 'px';
-    if (embedded) item.style.left = '0';
-    const title = element('span', note.title === 'Дневник анализа' ? 'Дневник анализа' : 'Новая заметка');
-    const date = element('time', Number.isFinite(Number(note.date)) ? formatter.format(Number(note.date)) : '');
-    item.append(title, date, element('span', 'Текстовая заметка', 'saved-note-label'));
-    parent.append(item);
-  });
-}
-
 const folderLists = {
   '903': [935, 1026, [['Люди', 936], ['Прогулки', 966], ['Бранчи', 995]]],
   '1032': [1064, 1096, [['Бранчи', 1065]]],
@@ -497,7 +473,7 @@ function foldersOnFrame(id, [listId, addId, samples = []]) {
       }
     });
   }
-  if (!addId || id === '1032' || !data.folders.length) return;
+  if (!['15210', '5111'].includes(id) || !data.folders.length) return;
   const add = layer(addId);
   const top = parseFloat(add.style.top);
   const shift = 94 * data.folders.length;
@@ -516,16 +492,13 @@ function foldersOnFrame(id, [listId, addId, samples = []]) {
       card.prepend(cover);
     }
     card.onclick = () => {
-      if (id === '903') records(name);
-      else {
-        const sample = stage.querySelector('.folder-covers img[src*="010403"]')
-          || stage.querySelector('.folder-covers img:not([src*="98e0e3ba"])');
-        if (sample) {
-          data.notes.unshift({ id: String(Date.now()), title: 'Фото-заметка', photo: sample.getAttribute('src'), folder: name, date: Date.now() });
-          save();
-        }
-        show('791');
+      const sample = stage.querySelector('.folder-covers img[src*="010403"]')
+        || stage.querySelector('.folder-covers img:not([src*="98e0e3ba"])');
+      if (sample) {
+        data.notes.unshift({ id: String(Date.now()), title: 'Фото-заметка', photo: sample.getAttribute('src'), folder: name, date: Date.now() });
+        save();
       }
+      show('791');
     };
     list.append(card);
   });
@@ -568,8 +541,17 @@ function showHint() {
 
 function installLocalControls(id) {
   const formFields = fields[id] || [];
-  formFields.forEach(input => installInput(input, ['6540', '6604'].includes(id) ? draft : noteDraft));
-  if (id === '6540' || id === '6604') {
+  const auth = id === '6540' || id === '6604';
+  const inputs = formFields.map(field => [field[1], installInput(field, auth ? draft : noteDraft)]);
+  if (auth) {
+    const sample = { name: 'demo_ocus', phone: '+7 000 000-00-00', email: 'demo@example.com', password: 'OcusDemo123' };
+    stage.addEventListener('click', event => {
+      if (!inputs.some(([, input]) => input === event.target)) return;
+      for (const [name, input] of inputs) {
+        if (input && !input.value) input.value = draft[name] = sample[name];
+      }
+      status.textContent = '';
+    });
     const registration = id === '6540';
     layer(registration ? 6564 : 6628)?.querySelector(':scope > .hotspot')?.remove();
     control(registration ? 6562 : 6626, 'продолжить', () => register(registration));
@@ -600,7 +582,6 @@ function installLocalControls(id) {
   if (categoryEditors[id]) namedEditor(categoryEditors[id], 'category');
   if (goalEditors[id]) namedEditor(goalEditors[id], 'goal');
   if (ageEditors[id]) ageEditor(ageEditors[id]);
-  if (['13350', '13707', '13607', '14493', '14578', '14645'].includes(id)) insertTextNotes(id);
   const categoryRow = layer({ '14912': 14940, '7768': 7791, '2720': 2742, '10829': 10864 }[id]);
   if (categoryRow && data.categories.length) {
     const chip = element('button', data.categories.at(-1), 'category-chip');
