@@ -540,10 +540,10 @@ function clearHint() {
 
 function showHint() {
   clearHint();
-  if (!stage || document.hidden) return;
+  if (document.hidden) return;
   const panel = screen.querySelector('.records');
   const area = (panel || screen).getBoundingClientRect();
-  const candidates = (panel || stage).querySelectorAll(
+  const candidates = (panel || stage || screen).querySelectorAll(
     'button, input:not([type="file"]):not([type="hidden"]), textarea, select, a[href], [contenteditable="true"]'
   );
   const available = new Set();
@@ -559,8 +559,6 @@ function showHint() {
     const y = (top + bottom) / 2;
     if (node.contains(document.elementFromPoint(x, y))) available.add(node);
   }
-  // Restart the animation on a repeated tap.
-  void screen.offsetWidth;
   for (const node of available) node.classList.add('hint-target');
   highlighted = available;
   hintTimer = setTimeout(clearHint, 2400);
